@@ -165,8 +165,8 @@
    "state": "NH",
    "region": "Carter Range",
    "point": {
-    "lat": 44.2631,
-    "lon": -71.2392,
+    "lat": 44.24891,
+    "lon": -71.22499,
     "ft": 4422
    },
    "vertical": 2100,
@@ -176,7 +176,8 @@
    "book": [
     "ne-bc"
    ],
-   "tz": "America/New_York"
+   "tz": "America/New_York",
+   "moved": "run \"46. Wildcat Valley Trail\" +3"
   },
   {
    "id": "doublehead-ski-trail",
@@ -186,8 +187,8 @@
    "state": "NH",
    "region": "Jackson",
    "point": {
-    "lat": 44.1317,
-    "lon": -71.1103,
+    "lat": 44.16778,
+    "lon": -71.1303,
     "ft": 3053
    },
    "vertical": 1573,
@@ -197,7 +198,8 @@
    "book": [
     "ne-bc"
    ],
-   "tz": "America/New_York"
+   "tz": "America/New_York",
+   "moved": "trail \"Doublehead Ski Trail\""
   },
   {
    "id": "avalanche-brook-trail",
@@ -249,8 +251,8 @@
    "state": "NH",
    "region": "Mt. Washington",
    "point": {
-    "lat": 44.2567,
-    "lon": -71.2553,
+    "lat": 44.24704,
+    "lon": -71.28605,
     "ft": 4100
    },
    "vertical": 2100,
@@ -260,7 +262,8 @@
    "book": [
     "ne-bc"
    ],
-   "tz": "America/New_York"
+   "tz": "America/New_York",
+   "moved": "run \"Gulf of Slides Ski Trail\""
   },
   {
    "id": "sherburne-ski-trail",
@@ -270,8 +273,8 @@
    "state": "NH",
    "region": "Mt. Washington",
    "point": {
-    "lat": 44.2631,
-    "lon": -71.2748,
+    "lat": 44.26031,
+    "lon": -71.28935,
     "ft": 3950
    },
    "vertical": 1918,
@@ -281,7 +284,8 @@
    "book": [
     "ne-bc"
    ],
-   "tz": "America/New_York"
+   "tz": "America/New_York",
+   "moved": "run \"John Sherburne Ski Trail\" +1"
   },
   {
    "id": "tuckerman-ravine",
@@ -291,8 +295,8 @@
    "state": "NH",
    "region": "Mt. Washington",
    "point": {
-    "lat": 44.2631,
-    "lon": -71.2748,
+    "lat": 44.26186,
+    "lon": -71.29609,
     "ft": 4400
    },
    "vertical": 2400,
@@ -302,7 +306,8 @@
    "book": [
     "ne-bc"
    ],
-   "tz": "America/New_York"
+   "tz": "America/New_York",
+   "moved": "valley \"Tuckerman Ravine\""
   },
   {
    "id": "great-gulf",
@@ -312,8 +317,8 @@
    "state": "NH",
    "region": "Mt. Washington",
    "point": {
-    "lat": 44.2867,
-    "lon": -71.285,
+    "lat": 44.28857,
+    "lon": -71.30435,
     "ft": 4000
    },
    "vertical": 2000,
@@ -323,7 +328,8 @@
    "book": [
     "ne-bc"
    ],
-   "tz": "America/New_York"
+   "tz": "America/New_York",
+   "moved": "valley \"Great Gulf\""
   },
   {
    "id": "oakes-gulf",
@@ -375,8 +381,8 @@
    "state": "NH",
    "region": "Pemigewasset",
    "point": {
-    "lat": 44.19,
-    "lon": -71.48,
+    "lat": 44.24523,
+    "lon": -71.47038,
     "ft": 2500
    },
    "vertical": 700,
@@ -386,7 +392,8 @@
    "book": [
     "ne-bc"
    ],
-   "tz": "America/New_York"
+   "tz": "America/New_York",
+   "moved": "run \"Zealand Trail\" +2"
   },
   {
    "id": "pemigewasset-river-tours",
@@ -417,8 +424,8 @@
    "state": "NH",
    "region": "Kancamagus",
    "point": {
-    "lat": 44.0167,
-    "lon": -71.5167,
+    "lat": 44.00578,
+    "lon": -71.50312,
     "ft": 2200
    },
    "vertical": 600,
@@ -428,7 +435,8 @@
    "book": [
     "ne-bc"
    ],
-   "tz": "America/New_York"
+   "tz": "America/New_York",
+   "moved": "run \"Greeley Ponds Ski Trail\""
   },
   {
    "id": "easy-day-trips-white-mtns",
@@ -691,8 +699,8 @@
    "state": "VT",
    "region": "Southern VT",
    "point": {
-    "lat": 43.0833,
-    "lon": -72.9333,
+    "lat": 43.10503,
+    "lon": -72.96993,
     "ft": 2600
    },
    "vertical": 600,
@@ -702,7 +710,8 @@
    "book": [
     "ne-bc"
    ],
-   "tz": "America/New_York"
+   "tz": "America/New_York",
+   "moved": "water \"Stratton Pond\""
   },
   {
    "id": "skyline-trail",
@@ -733,8 +742,8 @@
    "state": "VT",
    "region": "Central VT",
    "point": {
-    "lat": 43.9333,
-    "lon": -73.0167,
+    "lat": 43.93005,
+    "lon": -73.04975,
     "ft": 2640
    },
    "vertical": 1200,
@@ -744,7 +753,8 @@
    "book": [
     "ne-bc"
    ],
-   "tz": "America/New_York"
+   "tz": "America/New_York",
+   "moved": "peak \"Mount Moosalamoo\""
   },
   {
    "id": "breadloaf-wilderness-norske-trail",
@@ -796,8 +806,8 @@
    "state": "VT",
    "region": "Northern VT",
    "point": {
-    "lat": 44.4167,
-    "lon": -72.8667,
+    "lat": 44.44576,
+    "lon": -72.83657,
     "ft": 3200
    },
    "vertical": 1200,
@@ -807,7 +817,8 @@
    "book": [
     "ne-bc"
    ],
-   "tz": "America/New_York"
+   "tz": "America/New_York",
+   "moved": "run \"Catamount Trail, Bolton - Trapp Trail\""
   },
   {
    "id": "long-trail-monroe-skyline",
@@ -880,8 +891,8 @@
    "state": "VT",
    "region": "Jay Peak",
    "point": {
-    "lat": 44.95,
-    "lon": -72.5167,
+    "lat": 44.91509,
+    "lon": -72.54074,
     "ft": 3800
    },
    "vertical": 2000,
@@ -891,7 +902,8 @@
    "book": [
     "ne-bc"
    ],
-   "tz": "America/New_York"
+   "tz": "America/New_York",
+   "moved": "run \"Ascent to Big Jay\" +1"
   },
   {
    "id": "bruce-trail",
@@ -922,8 +934,8 @@
    "state": "VT",
    "region": "Mt. Mansfield",
    "point": {
-    "lat": 44.5433,
-    "lon": -72.8142,
+    "lat": 44.52401,
+    "lon": -72.81657,
     "ft": 4000
    },
    "vertical": 2200,
@@ -933,7 +945,8 @@
    "book": [
     "ne-bc"
    ],
-   "tz": "America/New_York"
+   "tz": "America/New_York",
+   "moved": "run \"The Teardrop Trail, Tear Drop Trail\" +2"
   },
   {
    "id": "skytop-trail",
@@ -1975,8 +1988,8 @@
    "state": "NH",
    "region": "Tamworth",
    "point": {
-    "lat": 43.85,
-    "lon": -71.2667,
+    "lat": 43.86936,
+    "lon": -71.23558,
     "ft": 1350
    },
    "vertical": 350,
@@ -1986,7 +1999,8 @@
    "book": [
     "ne-bc"
    ],
-   "tz": "America/New_York"
+   "tz": "America/New_York",
+   "moved": "peak \"Page Hill\""
   },
   {
    "id": "black-and-white-glade",
@@ -2017,8 +2031,8 @@
    "state": "NH",
    "region": "Jackson",
    "point": {
-    "lat": 44.1317,
-    "lon": -71.1103,
+    "lat": 44.16778,
+    "lon": -71.1303,
     "ft": 3053
    },
    "vertical": 1573,
@@ -2028,7 +2042,8 @@
    "book": [
     "ne-bc"
    ],
-   "tz": "America/New_York"
+   "tz": "America/New_York",
+   "moved": "trail \"Doublehead Ski Trail\""
   },
   {
    "id": "black-mountain-ccc-trail",
@@ -2038,8 +2053,8 @@
    "state": "NH",
    "region": "Jackson",
    "point": {
-    "lat": 44.0667,
-    "lon": -71.15,
+    "lat": 44.19822,
+    "lon": -71.16816,
     "ft": 2747
    },
    "vertical": 1527,
@@ -2049,7 +2064,8 @@
    "book": [
     "ne-bc"
    ],
-   "tz": "America/New_York"
+   "tz": "America/New_York",
+   "moved": "trail \"Black Mountain Ski Trail\""
   },
   {
    "id": "john-sherburne-ski-trail",
@@ -2059,8 +2075,8 @@
    "state": "NH",
    "region": "Pinkham Notch",
    "point": {
-    "lat": 44.2572,
-    "lon": -71.2533,
+    "lat": 44.26031,
+    "lon": -71.28935,
     "ft": 3950
    },
    "vertical": 1918,
@@ -2070,7 +2086,8 @@
    "book": [
     "ne-bc"
    ],
-   "tz": "America/New_York"
+   "tz": "America/New_York",
+   "moved": "run \"John Sherburne Ski Trail\" +1"
   },
   {
    "id": "gulf-of-slides-ski-trail",
@@ -2080,8 +2097,8 @@
    "state": "NH",
    "region": "Pinkham Notch",
    "point": {
-    "lat": 44.2567,
-    "lon": -71.2553,
+    "lat": 44.24704,
+    "lon": -71.28605,
     "ft": 3900
    },
    "vertical": 1868,
@@ -2091,7 +2108,8 @@
    "book": [
     "ne-bc"
    ],
-   "tz": "America/New_York"
+   "tz": "America/New_York",
+   "moved": "run \"Gulf of Slides Ski Trail\""
   },
   {
    "id": "berthoud-pass-current-creek",
@@ -2248,8 +2266,8 @@
    "state": "CO",
    "region": "Front Range",
    "point": {
-    "lat": 39.7944,
-    "lon": -105.6608,
+    "lat": 39.85221,
+    "lon": -105.69,
     "ft": 13294
    },
    "vertical": 3000,
@@ -2259,7 +2277,8 @@
    "book": [
     "co-bc"
    ],
-   "tz": "America/Denver"
+   "tz": "America/Denver",
+   "moved": "peak \"James Peak\""
   },
   {
    "id": "mt-sniktau",
@@ -2269,8 +2288,8 @@
    "state": "CO",
    "region": "Front Range",
    "point": {
-    "lat": 39.6611,
-    "lon": -105.8575,
+    "lat": 39.67832,
+    "lon": -105.85779,
     "ft": 13234
    },
    "vertical": 1200,
@@ -2280,7 +2299,8 @@
    "book": [
     "co-bc"
    ],
-   "tz": "America/Denver"
+   "tz": "America/Denver",
+   "moved": "peak \"Mount Sniktau\""
   },
   {
    "id": "jones-pass",
@@ -2290,8 +2310,8 @@
    "state": "CO",
    "region": "Front Range",
    "point": {
-    "lat": 39.76,
-    "lon": -105.74,
+    "lat": 39.77391,
+    "lon": -105.8894,
     "ft": 12451
    },
    "vertical": 2000,
@@ -2301,7 +2321,8 @@
    "book": [
     "co-bc"
    ],
-   "tz": "America/Denver"
+   "tz": "America/Denver",
+   "moved": "saddle \"Jones Pass\""
   },
   {
    "id": "quandary-peak-east-bowl",
@@ -2374,8 +2395,8 @@
    "state": "CO",
    "region": "Tenmile Range",
    "point": {
-    "lat": 39.4042,
-    "lon": -106.1536,
+    "lat": 39.42304,
+    "lon": -106.12335,
     "ft": 13950
    },
    "vertical": 3100,
@@ -2385,7 +2406,8 @@
    "book": [
     "co-bc"
    ],
-   "tz": "America/Denver"
+   "tz": "America/Denver",
+   "moved": "peak \"Pacific Peak\""
   },
   {
    "id": "vail-pass-bowls",
@@ -2500,8 +2522,8 @@
    "state": "CO",
    "region": "Park Range",
    "point": {
-    "lat": 40.71,
-    "lon": -106.78,
+    "lat": 40.83151,
+    "lon": -106.66272,
     "ft": 12180
    },
    "vertical": 3200,
@@ -2511,7 +2533,8 @@
    "book": [
     "co-bc"
    ],
-   "tz": "America/Denver"
+   "tz": "America/Denver",
+   "moved": "peak \"Mount Zirkel\""
   },
   {
    "id": "mt-crested-butte-headwall",
@@ -2521,8 +2544,8 @@
    "state": "CO",
    "region": "Elk Mountains",
    "point": {
-    "lat": 38.89,
-    "lon": -106.96,
+    "lat": 38.88359,
+    "lon": -106.93945,
     "ft": 12162
    },
    "vertical": 2800,
@@ -2532,7 +2555,8 @@
    "book": [
     "co-bc"
    ],
-   "tz": "America/Denver"
+   "tz": "America/Denver",
+   "moved": "run \"Headwall Glades\" +5"
   },
   {
    "id": "gothic-mountain",
@@ -2563,8 +2587,8 @@
    "state": "CO",
    "region": "Elk Mountains",
    "point": {
-    "lat": 38.875,
-    "lon": -107.05,
+    "lat": 38.88599,
+    "lon": -107.05178,
     "ft": 12392
    },
    "vertical": 3100,
@@ -2574,7 +2598,8 @@
    "book": [
     "co-bc"
    ],
-   "tz": "America/Denver"
+   "tz": "America/Denver",
+   "moved": "run \"Red Lady\" +3"
   },
   {
    "id": "snodgrass-mountain",
@@ -2584,8 +2609,8 @@
    "state": "CO",
    "region": "Elk Mountains",
    "point": {
-    "lat": 38.91,
-    "lon": -107,
+    "lat": 38.93329,
+    "lon": -106.98956,
     "ft": 10990
    },
    "vertical": 1900,
@@ -2595,7 +2620,8 @@
    "book": [
     "co-bc"
    ],
-   "tz": "America/Denver"
+   "tz": "America/Denver",
+   "moved": "run \"Snodgrass Spur Road\" +1"
   },
   {
    "id": "purple-peak",
@@ -2605,8 +2631,8 @@
    "state": "CO",
    "region": "Elk Mountains",
    "point": {
-    "lat": 38.98,
-    "lon": -107.07,
+    "lat": 38.91264,
+    "lon": -107.12038,
     "ft": 12958
    },
    "vertical": 3200,
@@ -2616,7 +2642,8 @@
    "book": [
     "co-bc"
    ],
-   "tz": "America/Denver"
+   "tz": "America/Denver",
+   "moved": "peak \"Purple Peak\""
   },
   {
    "id": "scarp-s-ridge",
@@ -2668,8 +2695,8 @@
    "state": "CO",
    "region": "Elk Mountains",
    "point": {
-    "lat": 39.0186,
-    "lon": -107.0042,
+    "lat": 39.03443,
+    "lon": -106.85893,
     "ft": 13943
    },
    "vertical": 4400,
@@ -2679,7 +2706,8 @@
    "book": [
     "co-bc"
    ],
-   "tz": "America/Denver"
+   "tz": "America/Denver",
+   "moved": "peak \"Cathedral Peak\""
   },
   {
    "id": "capitol-peak",
@@ -3025,8 +3053,8 @@
    "state": "CO",
    "region": "San Juans",
    "point": {
-    "lat": 37.7725,
-    "lon": -107.6808,
+    "lat": 37.78583,
+    "lon": -107.70395,
     "ft": 13368
    },
    "vertical": 3900,
@@ -3036,7 +3064,8 @@
    "book": [
     "co-bc"
    ],
-   "tz": "America/Denver"
+   "tz": "America/Denver",
+   "moved": "peak \"Sultan Mountain\""
   },
   {
    "id": "lizard-head-pass",
@@ -3130,8 +3159,8 @@
    "state": "CO",
    "region": "Park Range",
    "point": {
-    "lat": 40.525,
-    "lon": -105.905,
+    "lat": 40.48526,
+    "lon": -105.89278,
     "ft": 12485
    },
    "vertical": 2500,
@@ -3141,7 +3170,8 @@
    "book": [
     "co-bc"
    ],
-   "tz": "America/Denver"
+   "tz": "America/Denver",
+   "moved": "peak \"Nokhu Crags\""
   },
   {
    "id": "clark-peak",
@@ -3151,8 +3181,8 @@
    "state": "CO",
    "region": "Park Range",
    "point": {
-    "lat": 40.55,
-    "lon": -105.87,
+    "lat": 40.60684,
+    "lon": -105.92998,
     "ft": 12951
    },
    "vertical": 2900,
@@ -3162,7 +3192,8 @@
    "book": [
     "co-bc"
    ],
-   "tz": "America/Denver"
+   "tz": "America/Denver",
+   "moved": "peak \"Clark Peak\""
   },
   {
    "id": "aspen-mountain",
@@ -4106,5 +4137,6 @@
    "book": [],
    "tz": "America/Denver"
   }
- ]
+ ],
+ "pinsChecked": "Tour points checked against OpenStreetMap (named runs, trails, peaks at the listed height) by tools/resolve-pins.js; \"moved\" says what a point was moved to."
 }

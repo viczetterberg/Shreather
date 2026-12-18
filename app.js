@@ -340,11 +340,20 @@ map.once('style.load', async () => {
   const W = (a, b) => ['interpolate', ['linear'], ['zoom'], 10, a, 15, b];
   // The picked tour's likely route: OpenStreetMap trails near its pin that carry its name (traceRoute)
   map.addSource('likely', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-  map.addLayer({ id: 'likely-glow', type: 'line', source: 'likely', filter: ['==', '$type', 'LineString'], layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#ffcf4a', 'line-width': W(12, 24), 'line-blur': W(5, 9), 'line-opacity': 0.45 } });
-  map.addLayer({ id: 'likely-casing', type: 'line', source: 'likely', filter: ['==', '$type', 'LineString'], layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#06121c', 'line-width': W(5, 9) } });
-  map.addLayer({ id: 'likely-line', type: 'line', source: 'likely', filter: ['==', '$type', 'LineString'], layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#ffcf4a', 'line-width': W(2.8, 5) } });
-  map.addLayer({ id: 'likely-start', type: 'circle', source: 'likely', filter: ['==', '$type', 'Point'], paint: { 'circle-radius': W(5, 8), 'circle-color': '#06121c', 'circle-stroke-color': '#ffcf4a', 'circle-stroke-width': 3 } });
-  map.addLayer({ id: 'likely-start-label', type: 'symbol', source: 'likely', filter: ['==', '$type', 'Point'], layout: { 'text-field': 'Trailhead', 'text-font': ['Open Sans Semibold'], 'text-size': 12, 'text-anchor': 'top', 'text-offset': [0, 0.9], 'text-allow-overlap': true }, paint: { 'text-color': '#ffcf4a', 'text-halo-color': '#06121c', 'text-halo-width': 2 } });
+  // the way down, cyan; beside the way up when it's the same trail; named ski lines thinner and dashed
+  const DN = '#2ee6ff', isK = k => ['all', ['==', '$type', 'LineString'], ['==', 'k', k]];
+  map.addLayer({ id: 'likely-lines', type: 'line', source: 'likely', filter: isK('line'), layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': DN, 'line-width': W(1.4, 3), 'line-dasharray': [2, 1.5], 'line-opacity': 0.8 } });
+  map.addLayer({ id: 'likely-lines-label', type: 'symbol', source: 'likely', filter: isK('line'), minzoom: 13, layout: { 'symbol-placement': 'line', 'text-field': ['get', 'name'], 'text-font': ['Open Sans Semibold'], 'text-size': 11, 'symbol-spacing': 400 }, paint: { 'text-color': DN, 'text-halo-color': '#06121c', 'text-halo-width': 2 } });
+  map.addLayer({ id: 'likely-approach', type: 'line', source: 'likely', filter: isK('approach'), layout: { 'line-cap': 'round' }, paint: { 'line-color': '#ffcf4a', 'line-width': W(2, 3.5), 'line-dasharray': [1, 2] } });
+  map.addLayer({ id: 'likely-glow', type: 'line', source: 'likely', filter: isK('up'), layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#ffcf4a', 'line-width': W(12, 24), 'line-blur': W(5, 9), 'line-opacity': 0.45 } });
+  map.addLayer({ id: 'likely-casing', type: 'line', source: 'likely', filter: isK('up'), layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#06121c', 'line-width': W(5, 9) } });
+  map.addLayer({ id: 'likely-line', type: 'line', source: 'likely', filter: isK('up'), layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#ffcf4a', 'line-width': W(2.8, 5) } });
+  map.addLayer({ id: 'likely-down-casing', type: 'line', source: 'likely', filter: isK('down'), layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#06121c', 'line-width': W(4.5, 8), 'line-offset': ['interpolate', ['linear'], ['zoom'], 10, ['case', ['==', ['get', 'same'], 1], 4, 0], 15, ['case', ['==', ['get', 'same'], 1], 7, 0]] } });
+  map.addLayer({ id: 'likely-down', type: 'line', source: 'likely', filter: isK('down'), layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': DN, 'line-width': W(2.4, 4.5), 'line-offset': ['interpolate', ['linear'], ['zoom'], 10, ['case', ['==', ['get', 'same'], 1], 4, 0], 15, ['case', ['==', ['get', 'same'], 1], 7, 0]] } });
+  map.addLayer({ id: 'likely-start', type: 'circle', source: 'likely', filter: ['all', ['==', '$type', 'Point'], ['==', 'k', 'th']], paint: { 'circle-radius': W(5, 8), 'circle-color': '#06121c', 'circle-stroke-color': '#ffcf4a', 'circle-stroke-width': 3 } });
+  // arrows: up the way up, down the way down
+  map.addLayer({ id: 'likely-arrows', type: 'symbol', source: 'likely', filter: ['all', ['==', '$type', 'LineString'], ['in', 'k', 'up', 'down']], minzoom: 11, layout: { 'symbol-placement': 'line', 'symbol-spacing': ['interpolate', ['linear'], ['zoom'], 11, 50, 16, 120], 'icon-image': 'tour-chev', 'icon-size': W(0.6, 0.9), 'icon-rotation-alignment': 'map', 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-offset': ['case', ['==', ['get', 'same'], 1], ['literal', [0, 9]], ['literal', [0, 0]]] } });
+  map.addLayer({ id: 'likely-start-label', type: 'symbol', source: 'likely', filter: ['all', ['==', '$type', 'Point'], ['==', 'k', 'th']], layout: { 'text-field': 'Trailhead', 'text-font': ['Open Sans Semibold'], 'text-size': 12, 'text-anchor': 'top', 'text-offset': [0, 0.9], 'text-allow-overlap': true }, paint: { 'text-color': '#ffcf4a', 'text-halo-color': '#06121c', 'text-halo-width': 2 } });
   map.addLayer({ id: 'tours-glow', type: 'line', source: 'tours', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': TOUR_COLOR, 'line-width': W(10, 22), 'line-blur': W(4, 8), 'line-opacity': 0.32 } });
   map.addLayer({ id: 'tours-casing', type: 'line', source: 'tours', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#06121c', 'line-width': W(5, 9), 'line-opacity': 0.95 } });
   map.addLayer({ id: 'tours-line', type: 'line', source: 'tours', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': TOUR_COLOR, 'line-width': W(2.6, 5), 'line-dasharray': [2.2, 1.1], 'line-opacity': 1 } });
@@ -965,10 +974,23 @@ function traceRoute(p) {
   if (p) findRoute(p);
 }
 function drawRoute(r) {
-  map.getSource('likely')?.setData({ type: 'FeatureCollection', features: r ? [
-    { type: 'Feature', geometry: { type: 'LineString', coordinates: r.line }, properties: {} },
-    { type: 'Feature', geometry: { type: 'Point', coordinates: r.line[0] }, properties: { start: 1 } }] : [] });
+  const L = (coordinates, props) => ({ type: 'Feature', geometry: { type: 'LineString', coordinates }, properties: props });
+  const f = [];
+  if (r) {
+    for (const l of r.lines || []) f.push(L(l.line, { k: 'line', name: l.name }));
+    // the way down: its own line, or back down the way up (drawn alongside it)
+    const down = r.down || (r.same || !r.built ? r.line.slice().reverse() : null);
+    if (down) f.push(L(down, { k: 'down', same: r.down ? 0 : 1 }));
+    if (r.approach) f.push(L(r.approach, { k: 'approach' }));
+    f.push(L(r.line, { k: 'up' }));
+    f.push({ type: 'Feature', geometry: { type: 'Point', coordinates: r.line[0] }, properties: { k: 'th' } });
+  }
+  map.getSource('likely')?.setData({ type: 'FeatureCollection', features: f });
 }
+/* Each tour's way up and way down, built ahead of time (tools/build-routes.js) from OpenStreetMap trails and
+   OpenSkiMap's ski runs and touring routes. Tours it couldn't route are worked out here instead (route.js). */
+let builtRoutes = null;
+const loadBuilt = () => builtRoutes ||= fetch('data/routes.json').then(r => r.json()).then(j => j.routes).catch(() => { builtRoutes = null; return {}; });
 // OpenFreeMap's zoom-13 tiles in a square around the pin: 5×5 (about ±9 km), else 7×7 for long approaches
 let osmTiles = null;
 const osmCache = new Map();
@@ -994,7 +1016,13 @@ async function trailsAround(p, n) {
   return { ways: all.flatMap(t => t.ways), names: all.flatMap(t => t.names) };
 }
 async function findRoute(p) {
-  const saved = store.get('routes', {})[p.id];
+  const b = (await loadBuilt())[p.id];
+  if (routeFor !== p.id) return;
+  if (b?.up) {
+    showRoute(p, { built: true, line: b.up, down: b.down, same: b.same, approach: b.approach, lines: b.lines, length: b.upMi * 1609.34, downMi: b.downMi, names: b.upNames, downNames: b.downNames, fall: b.fall });
+    return;
+  }
+  const saved = store.get('routes2', {})[p.id];
   if (saved) { if (routeFor === p.id) showRoute(p, saved); return; }
   // the tour's own trails: the specific part ("… - Current Creek"), else the whole name, else the approach
   const parts = p.name.split(/\s+[-–—]\s+/);
@@ -1012,7 +1040,7 @@ async function findRoute(p) {
     if (r) { names = trailNames(r.line, t.names); break; }
   }
   const out = r ? { line: r.line.map(c => [+c[0].toFixed(5), +c[1].toFixed(5)]), length: r.length, names } : { none: true };
-  const all = store.get('routes', {}); all[p.id] = out; store.set('routes', all);
+  const all = store.get('routes2', {}); all[p.id] = out; store.set('routes2', all);
   showRoute(p, out);
 }
 // the named trails a route follows, most of its length first
@@ -1031,9 +1059,11 @@ function showRoute(p, r) {
   showRouteNote(r);
   // the whole route in view (not while recording: then the map follows you)
   if (!rec && r.line.length > 1) {
-    const bb = r.line.reduce((b, c) => [Math.min(b[0], c[0]), Math.min(b[1], c[1]), Math.max(b[2], c[0]), Math.max(b[3], c[1])], [180, 90, -180, -90]);
+    const bb = [...r.line, ...(r.down || []), ...(r.lines || []).flatMap(l => l.line)].reduce((b, c) => [Math.min(b[0], c[0]), Math.min(b[1], c[1]), Math.max(b[2], c[0]), Math.max(b[3], c[1])], [180, 90, -180, -90]);
     const wide = matchMedia('(min-width: 900px)').matches;
-    map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: wide ? 80 : { top: 110, bottom: 190, left: 40, right: 70 }, pitch: map.getPitch(), bearing: map.getBearing(), maxZoom: 15, duration: 900 });
+    // after the fly to the pin, or that would cut the fit short
+    const fit = () => routeFor === p.id && !rec && map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: wide ? { top: 120, bottom: 120, left: 150, right: 150 } : { top: 120, bottom: 200, left: 50, right: 80 }, pitch: map.getPitch(), bearing: map.getBearing(), maxZoom: 15, duration: 900 });
+    if (map.isMoving()) map.once('moveend', () => setTimeout(fit, 50)); else fit();
   }
 }
 function showRouteNote(r) {
@@ -1043,7 +1073,9 @@ function showRouteNote(r) {
   if (r == null) return;
   el.innerHTML = r === 'busy' ? '<span>Working out the route…</span>'
     : r === 'none' ? '<span>No trail route found to this pin on OpenStreetMap.</span>'
-    : `<i></i><span><b>${mi(r.length)} mi</b> from the trailhead${r.names.length ? ` · ${esc(r.names.join(', '))}` : ''} <small>(worked out from OpenStreetMap)</small></span>`;
+    : `<i></i><span><b>Up ${mi(r.length)} mi</b>${r.names.length ? ` · ${esc(r.names.slice(0, 3).join(', '))}` : ''}</span>`
+      + `<i class="dn"></i><span><b>Down</b> ${r.down ? `${r.downMi} mi · ${esc((r.downNames || []).slice(0, 3).join(', '))}` : 'the same way'}${r.lines?.length ? ` · or a dashed line` : ''}</span>`
+      + `<small>${r.built ? 'Routed from OpenStreetMap trails and OpenSkiMap runs' : 'Worked out from OpenStreetMap trails'}: check the line on the ground.</small>`;
 }
 // The × on the picked-tour card: back to every pin at full strength
 function clearTour() {

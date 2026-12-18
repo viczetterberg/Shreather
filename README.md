@@ -33,6 +33,16 @@ and GPS tour recording, widened from five Utah resorts to every Shreather spot, 
 - Map: USGS The National Map (topo, imagery), AWS Terrain Tiles (USGS 3DEP), MapLibre GL JS 5.24 in `lib/`.
 - Trails: OpenStreetMap footpaths and tracks through OpenFreeMap's vector tiles; ski runs and touring
   routes from OpenSnowMap's piste overlay.
+- Tour routes: `data/routes.json` holds each tour's way up (yellow) and way down (cyan), plus named ski
+  lines near the top (dashed). Built by `tools/build-routes.js` from OpenFreeMap trails and the
+  [OpenSkiMap](https://openskimap.org) runs download (© OpenStreetMap contributors, ODbL), with heights
+  from AWS Terrain Tiles. Tours it can't route are worked out in the browser (`route.js`).
+- Tour points were checked by `tools/resolve-pins.js` (named runs, trails, and peaks at the listed
+  height); a moved point carries `moved` in `spots.json`.
+
+To rebuild the routes: download `runs.geojson` from https://openskimap.org/data, cut it to the US
+(`{p: properties, g: geometry}` per run, as `runs-us.json`), then
+`node tools/resolve-pins.js runs-us.json audit.json` (optional) and `node tools/build-routes.js runs-us.json [tour ids…]`.
 
 ## Run locally
 

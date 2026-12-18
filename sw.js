@@ -4,14 +4,14 @@
 // of files changes. Live forecasts and avalanche data are never cached here (each page keeps its own
 // last copy). Map tiles, map fonts and elevation tiles go in a second cache, cache-first, so a tour's map
 // viewed (or saved with "Save this tour's map") at home still draws with no signal on the skin track.
-const CACHE = 'shreather-shell-v4';
+const CACHE = 'shreather-shell-v5';
 const TILES = 'shreather-tiles-v1';
 const TILE_MAX = 12000;          // entries kept; the oldest go first past this
 const SHELL = [
   './', 'index.html', 'home.css', 'home.js', 'resorts.html', 'tours.html', 'resorts.css', 'list.js', 'spots.js',
   'backcountry.html', 'backcountry.css', 'app.css', 'app.js', 'mvt.js', 'route.js', 'dem.js', 'tile-worker.js', 'risk.js', 'avalanche.js',
   'forecast.html', 'forecast.css', 'forecast.js', 'forecast-data.js', 'snow.js', 'snowbars.js', 'theme.js', 'shreather.css',
-  'data/spots.json', 'data/alta_calibration.json', 'data/snowbird_calibration.json', 'data/brighton_calibration.json', 'data/solitude_calibration.json',
+  'data/spots.json', 'data/routes.json', 'data/alta_calibration.json', 'data/snowbird_calibration.json', 'data/brighton_calibration.json', 'data/solitude_calibration.json',
   'manifest.json', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'lib/maplibre-gl-5.24.0.js', 'lib/maplibre-gl-5.24.0.css',
 ];

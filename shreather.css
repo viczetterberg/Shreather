@@ -140,7 +140,11 @@
 
 /* the route note on the tour card */
 .route-note { display: flex; align-items: center; gap: 8px; margin: 6px 0 0; font-size: 12.5px; color: var(--muted); }
+.route-note { flex-wrap: wrap; row-gap: 3px; }
 .route-note i { width: 18px; height: 4px; border-radius: 2px; background: #ffcf4a; flex: none; }
+.route-note i.dn { background: #2ee6ff; }
+.route-note span { flex: 1 1 calc(100% - 26px); }
+.route-note small { flex-basis: 100%; opacity: .75; }
 
 /* while recording: how the map follows you */
 .follow-ctl { pointer-events: auto; margin-top: 2px;
