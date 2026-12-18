@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -14 660 114">
+  <!-- Shreather wordmark: plain bold capitals, the A a little taller and drawn as a lo-fi mountain -->
+  <g fill="#e8eaed" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="84">
+    <text x="0" y="90">SHRE</text>
+    <g transform="translate(226 -13) scale(1.12)">
+      <path fill-rule="evenodd" d="M50 2 L98 96 H2 Z M26 56 L35 48 L43 56 L50 49 L56 55 L64 47 L74 56 L76 61 L64 53 L56 61 L50 55 L43 62 L35 54 L24 61 Z"/>
+    </g>
+    <text x="344" y="90">THER</text>
+  </g>
+</svg>

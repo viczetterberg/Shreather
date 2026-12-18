@@ -31,6 +31,8 @@ and GPS tour recording, widened from five Utah resorts to every Shreather spot, 
   alerts, discussion), NOAA NOHRSC snow analysis, USDA SNOTEL.
 - Avalanche: avalanche.org public map layer (MWAC, CAIC, UAC and every other US center).
 - Map: USGS The National Map (topo, imagery), AWS Terrain Tiles (USGS 3DEP), MapLibre GL JS 5.24 in `lib/`.
+- Trails: OpenStreetMap footpaths and tracks through OpenFreeMap's vector tiles; ski runs and touring
+  routes from OpenSnowMap's piste overlay.
 
 ## Run locally
 

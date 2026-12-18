@@ -283,6 +283,18 @@ map.once('style.load', async () => {
   map.addLayer({ id: 'zones-line', type: 'line', source: 'zones', paint: { 'line-color': ['coalesce', ['get', 'color'], '#5fb3ff'], 'line-width': 2, 'line-dasharray': [3, 2], 'line-opacity': 0.8 } });
   map.addLayer({ id: 'zones-label', type: 'symbol', source: 'zones', maxzoom: 11, layout: { 'text-field': ['get', 'name'], 'text-font': ['Open Sans Semibold'], 'text-size': 12 }, paint: { 'text-color': '#e8eaed', 'text-halo-color': '#0f1117', 'text-halo-width': 1.5 } });
 
+  // Trails: OpenStreetMap footpaths and tracks (OpenFreeMap vector tiles, no key), dashed white for
+  // paths and sand for tracks and old roads, named along the line from zoom 13
+  const TRAIL = ['in', ['get', 'class'], ['literal', ['path', 'track']]];
+  const TW = (a, b) => ['interpolate', ['linear'], ['zoom'], 11, a, 16, b];
+  map.addSource('osm', { type: 'vector', url: 'https://tiles.openfreemap.org/planet' });
+  map.addLayer({ id: 'trails-casing', type: 'line', source: 'osm', 'source-layer': 'transportation', minzoom: 11, filter: TRAIL, layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#0f1117', 'line-width': TW(2.6, 5.5), 'line-opacity': 0.65 } });
+  map.addLayer({ id: 'trails-line', type: 'line', source: 'osm', 'source-layer': 'transportation', minzoom: 11, filter: TRAIL, layout: { 'line-join': 'round', 'line-cap': 'butt' }, paint: { 'line-color': ['match', ['get', 'class'], 'track', '#e3c48a', '#ffffff'], 'line-width': TW(1.2, 2.6), 'line-dasharray': [2.4, 1.6] } });
+  map.addLayer({ id: 'trails-label', type: 'symbol', source: 'osm', 'source-layer': 'transportation_name', minzoom: 13, filter: TRAIL, layout: { 'symbol-placement': 'line', 'text-field': ['get', 'name'], 'text-font': ['Open Sans Semibold'], 'text-size': 12, 'text-offset': [0, -0.8] }, paint: { 'text-color': '#ffffff', 'text-halo-color': '#0f1117', 'text-halo-width': 1.6 } });
+  // Ski runs and ski-touring routes: OpenSnowMap's piste overlay (OpenStreetMap piste tags)
+  map.addSource('pistes', { type: 'raster', tiles: ['https://tiles.opensnowmap.org/pistes/{z}/{x}/{y}.png'], tileSize: 256, maxzoom: 18, attribution: '<a href="https://www.opensnowmap.org" target="_blank">OpenSnowMap</a>' });
+  map.addLayer({ id: 'pistes', type: 'raster', source: 'pistes', minzoom: 10, layout: { visibility: 'none' }, paint: { 'raster-opacity': 0.95, 'raster-fade-duration': 150 } });
+
   // Resorts: a dot and a name, tap for its forecast
   map.addSource('resorts', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
   map.addLayer({ id: 'resorts-dot', type: 'circle', source: 'resorts', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 7, 4, 13, 7], 'circle-color': '#4a90d9', 'circle-stroke-color': '#0f1117', 'circle-stroke-width': 2 } });
@@ -412,6 +424,9 @@ function bindUI() {
     b.setAttribute('aria-pressed', String(store.get('layer.' + b.dataset.layer, b.getAttribute('aria-pressed') === 'true')));
     b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); store.set('layer.' + b.dataset.layer, on); applyLayerToggles(); menuValues(); };
   });
+  // the Trails button in the top bar is the same switch as Layers › Trails
+  const tbtn = $('trails-btn');
+  if (tbtn) tbtn.onclick = () => document.querySelector('[data-layer="trails"]').click();
   const fb = $('focus-btn');
   if (fb) fb.onclick = () => applyFocus(!state.focus);
   applyFocus(store.get('focus', false));
@@ -432,7 +447,7 @@ function bindUI() {
    Layers. Back steps up a page; on phones it rises from the bottom and drags down to close. */
 const PAGE_TITLE = { root: 'Menu', tours: 'Tours', plan: 'Tour', base: 'Base map', shade: 'Shading', rose: 'Avalanche rose', layers: 'Layers' };
 const MODE_NAME = { none: 'Off', slope: 'Slope', aspect: 'Aspect', match: 'Rose' };
-const LAYER_NAME = { zones: 'Avalanche zones', resorts: 'Resorts' };
+const LAYER_NAME = { trails: 'Trails', pistes: 'Ski runs', zones: 'Avalanche zones', resorts: 'Resorts' };
 let menuStack = ['root'];
 function showPage() {
   const cur = menuStack.at(-1);
@@ -542,6 +557,10 @@ function applyLayerToggles() {
   const vis = (ids, v) => ids.forEach(id => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', v ? 'visible' : 'none'));
   vis(['zones-fill', 'zones-line', 'zones-label'], on('zones'));
   vis(['resorts-dot', 'resorts-label'], on('resorts'));
+  vis(['trails-casing', 'trails-line', 'trails-label'], on('trails'));
+  vis(['pistes'], on('pistes'));
+  const tb = document.getElementById('trails-btn');
+  if (tb) { tb.setAttribute('aria-pressed', String(on('trails'))); tb.classList.toggle('on', on('trails')); }
 }
 
 function refreshAnalysis() {

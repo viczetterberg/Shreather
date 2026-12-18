@@ -4,7 +4,7 @@
 // of files changes. Live forecasts and avalanche data are never cached here (each page keeps its own
 // last copy). Map tiles, map fonts and elevation tiles go in a second cache, cache-first, so a tour's map
 // viewed (or saved with "Save this tour's map") at home still draws with no signal on the skin track.
-const CACHE = 'shreather-shell-v1';
+const CACHE = 'shreather-shell-v2';
 const TILES = 'shreather-tiles-v1';
 const TILE_MAX = 12000;          // entries kept; the oldest go first past this
 const SHELL = [
@@ -16,6 +16,7 @@ const SHELL = [
   'lib/maplibre-gl-5.24.0.js', 'lib/maplibre-gl-5.24.0.css',
 ];
 const isTile = u => u.hostname === 'basemap.nationalmap.gov' || u.hostname === 'demotiles.maplibre.org'
+  || u.hostname === 'tiles.openfreemap.org' || u.hostname === 'tiles.opensnowmap.org'
   || (u.hostname === 's3.amazonaws.com' && u.pathname.startsWith('/elevation-tiles-prod/'));
 const isFont = u => u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com';
 

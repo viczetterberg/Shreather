@@ -128,3 +128,4 @@
 .avy-stat.src b { font-family: var(--font-display); font-size: var(--fs-lg); }
 .tc-pill { text-decoration: none; }
 #tc-status { display: flex; flex-wrap: wrap; gap: 0 6px; }
+.focus-btn.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
