@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Shreather: the A of the wordmark, a lo-fi mountain. Snowcap above the zigzag snowline (the A's
-       crossbar), rock below. Full-bleed square so it works as a maskable icon. -->
+  <!-- Shreather: the A of the home-page wordmark (a lo-fi mountain, zigzag snowline cut out), white on the
+       app's dark background. Full-bleed square, glyph inside the maskable safe zone. -->
   <rect width="512" height="512" fill="#0f1117"/>
-  <g transform="translate(106 96) scale(3)">
-    <path d="M50 6 L96 96 H4 Z" fill="#4a90d9"/>
-    <path d="M50 6 L73.6 52.2 L64 46 L56 54 L50 47 L43 55 L35 47 L26.4 52.2 Z" fill="#e8eaed"/>
+  <g transform="translate(106 109) scale(3)">
+    <path fill="#e8eaed" fill-rule="evenodd" d="M50 2 L98 96 H2 Z M26 56 L35 48 L43 56 L50 49 L56 55 L64 47 L74 56 L76 61 L64 53 L56 61 L50 55 L43 62 L35 54 L24 61 Z"/>
   </g>
 </svg>

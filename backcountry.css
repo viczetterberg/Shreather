@@ -22,7 +22,11 @@ a.map-btn { padding: 0; width: 48px; }
 .avy-btn { padding: 0 6px 0 14px; cursor: pointer; white-space: nowrap; min-width: 0; }
 .avy-btn b { padding: 7px 10px; border-radius: var(--r-pill); background: var(--surface-3); font-size: var(--fs-sm); }
 .avy-btn-label { font-weight: 700; }
-@media (max-width: 380px) {
+.bc-top > .map-btn { flex: none; }
+.avy-btn { flex: 0 1 auto; overflow: hidden; }
+/* phones: Trails and Focus as icons only, and the rating under a small "Avalanche", so nothing overlaps */
+@media (max-width: 600px) {
+  .focus-btn { padding: 0; width: 48px; }
   .focus-btn span { display: none; }
   /* too narrow for "Avalanche" beside the rating: a small label above it instead */
   .avy-btn { flex-direction: column; gap: 2px; padding: 0 12px; }

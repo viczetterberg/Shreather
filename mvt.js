@@ -46,8 +46,10 @@
     }
     return out;
   }
-  // readLines(bytes, 'transportation_name', z, x, y) → [{ props, coords: [[[lon, lat], …], …] }] (lines only)
-  function readLines(bytes, layerName, z, tx, ty) {
+  // readFeatures(bytes, 'transportation', z, x, y, 2) → [{ props, coords }]: type 2 = lines (coords is a
+  // list of lines of [lon, lat]), type 1 = points (coords is a list of [lon, lat])
+  function readLines(bytes, layerName, z, tx, ty) { return readFeatures(bytes, layerName, z, tx, ty, 2); }
+  function readFeatures(bytes, layerName, z, tx, ty, want) {
     const r = new Reader(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes));
     const found = [];
     while (r.p < r.b.length) {
@@ -77,14 +79,16 @@
           else if (f === 4 && w === 2) { const pe = fr.varint() + fr.p; geom = packed(fr, pe); }
           else fr.skip(w);
         }
-        if (type !== 2) continue;
+        if (type !== want) continue;
         const props = {};
         for (let i = 0; i < tags.length; i += 2) props[keys[tags[i]]] = vals[tags[i + 1]];
-        found.push({ props, coords: lines(geom).map(l => l.map(toLL)) });
+        const parts = lines(geom).map(l => l.map(toLL));
+        found.push({ props, coords: want === 1 ? parts.flat() : parts });
       }
     }
     return found;
   }
   root.readLines = readLines;
-  if (typeof module !== 'undefined') module.exports = { readLines };
+  root.readFeatures = readFeatures;
+  if (typeof module !== 'undefined') module.exports = { readLines, readFeatures };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

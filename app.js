@@ -326,9 +326,11 @@ map.once('style.load', async () => {
   const W = (a, b) => ['interpolate', ['linear'], ['zoom'], 10, a, 15, b];
   // The picked tour's likely route: OpenStreetMap trails near its pin that carry its name (traceRoute)
   map.addSource('likely', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-  map.addLayer({ id: 'likely-glow', type: 'line', source: 'likely', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#ffcf4a', 'line-width': W(12, 24), 'line-blur': W(5, 9), 'line-opacity': 0.45 } });
-  map.addLayer({ id: 'likely-casing', type: 'line', source: 'likely', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#06121c', 'line-width': W(5, 9) } });
-  map.addLayer({ id: 'likely-line', type: 'line', source: 'likely', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#ffcf4a', 'line-width': W(2.8, 5) } });
+  map.addLayer({ id: 'likely-glow', type: 'line', source: 'likely', filter: ['==', '$type', 'LineString'], layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#ffcf4a', 'line-width': W(12, 24), 'line-blur': W(5, 9), 'line-opacity': 0.45 } });
+  map.addLayer({ id: 'likely-casing', type: 'line', source: 'likely', filter: ['==', '$type', 'LineString'], layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#06121c', 'line-width': W(5, 9) } });
+  map.addLayer({ id: 'likely-line', type: 'line', source: 'likely', filter: ['==', '$type', 'LineString'], layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#ffcf4a', 'line-width': W(2.8, 5) } });
+  map.addLayer({ id: 'likely-start', type: 'circle', source: 'likely', filter: ['==', '$type', 'Point'], paint: { 'circle-radius': W(5, 8), 'circle-color': '#06121c', 'circle-stroke-color': '#ffcf4a', 'circle-stroke-width': 3 } });
+  map.addLayer({ id: 'likely-start-label', type: 'symbol', source: 'likely', filter: ['==', '$type', 'Point'], layout: { 'text-field': 'Trailhead', 'text-font': ['Open Sans Semibold'], 'text-size': 12, 'text-anchor': 'top', 'text-offset': [0, 0.9], 'text-allow-overlap': true }, paint: { 'text-color': '#ffcf4a', 'text-halo-color': '#06121c', 'text-halo-width': 2 } });
   map.addLayer({ id: 'tours-glow', type: 'line', source: 'tours', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': TOUR_COLOR, 'line-width': W(10, 22), 'line-blur': W(4, 8), 'line-opacity': 0.32 } });
   map.addLayer({ id: 'tours-casing', type: 'line', source: 'tours', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#06121c', 'line-width': W(5, 9), 'line-opacity': 0.95 } });
   map.addLayer({ id: 'tours-line', type: 'line', source: 'tours', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': TOUR_COLOR, 'line-width': W(2.6, 5), 'line-dasharray': [2.2, 1.1], 'line-opacity': 1 } });
@@ -858,7 +860,7 @@ async function loadTours() {
   styleTours(state.tourId);
   renderTours();
   renderCard();
-  if (tourById(state.tourId)) { pulseAt(tourById(state.tourId)); traceRoute(tourById(state.tourId)); }
+  if (tourById(state.tourId)) traceRoute(tourById(state.tourId));
   resumeRecording();
   // backcountry.html?spot=<id>, from a forecast page's 3D map link
   const want = new URLSearchParams(location.search).get('spot');
@@ -913,77 +915,108 @@ function selectTour(id) {
   globalThis.riskFollow?.();
   const wide = matchMedia('(min-width: 900px)').matches;
   map.flyTo({ center: [p.point.lon, p.point.lat], zoom: Math.max(map.getZoom(), 13.6), pitch: map.getPitch(), padding: wide ? { top: 0, bottom: 0, left: 0, right: 0 } : { top: 0, bottom: 160, left: 0, right: 0 }, duration: 900 });
-  pulseAt(p);
   traceRoute(p);
 }
-/* The picked tour stands out: a pulsing ring at its pin, and its likely route traced in yellow.
-   Shreather's tours are points, so the route is a best guess: OpenStreetMap trails within 4 km of the
-   pin whose name holds the tour's distinctive words (Tuckerman Ravine → "Tuckerman Ravine Trail";
-   "Berthoud Pass - Current Creek" → anything named Current Creek). No match draws nothing, rather than
-   a wrong line, and the card says which it was. */
-let pulse = null;
-function pulseAt(p) {
-  pulse?.remove();
-  pulse = p ? new maplibregl.Marker({ element: Object.assign(document.createElement('div'), { className: 'pick-pulse' }) }).setLngLat([p.point.lon, p.point.lat]).addTo(map) : null;
-}
+/* The picked tour stands out: its yellow pin, and its route drawn as a yellow line from the trailhead.
+   Shreather's tours are points, so the route is worked out (route.js) from OpenStreetMap's trails around
+   the pin: the way along trails from the pin down to a road well below it, keeping to trails that carry
+   the tour's name. Worked-out routes are kept on this phone, so they show again offline. */
 const ROUTE_STOP = new Set('the and via from with trail trails ski tour tours route area mount mountain mtn peak summit north south east west upper lower left right main glade glades gully gulley chute chutes bowl bowls slide slides face side road path loop'.split(' '));
 const words = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !ROUTE_STOP.has(w));
 let routeFor = null;
 function traceRoute(p) {
   routeFor = p?.id ?? null;
-  map.getSource('likely')?.setData({ type: 'FeatureCollection', features: [] });
-  showRouteNote(null);
+  drawRoute(null);
+  showRouteNote(p ? 'busy' : null);
   if (p) findRoute(p);
 }
-// The full-detail (zoom 14) trail tiles in a 3×3 block around the pin, about 7 km across, read with
-// mvt.js: the map itself only holds what's on screen, often at a coarser zoom with fewer trails.
+function drawRoute(r) {
+  map.getSource('likely')?.setData({ type: 'FeatureCollection', features: r ? [
+    { type: 'Feature', geometry: { type: 'LineString', coordinates: r.line }, properties: {} },
+    { type: 'Feature', geometry: { type: 'Point', coordinates: r.line[0] }, properties: { start: 1 } }] : [] });
+}
+// OpenFreeMap's zoom-13 tiles in a square around the pin: 5×5 (about ±9 km), else 7×7 for long approaches
 let osmTiles = null;
-async function trailsNear(p) {
-  osmTiles ||= fetch('https://tiles.openfreemap.org/planet').then(r => r.json()).then(j => j.tiles[0]);
-  const tpl = await osmTiles, z = 14, [cx, cy] = tileXY(p.point.lon, p.point.lat, z), jobs = [];
-  for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
-    const x = cx + dx, y = cy + dy;
-    jobs.push(fetch(tpl.replace('{z}', z).replace('{x}', x).replace('{y}', y)).then(async r => {
-      if (!r.ok) return [];
-      let b = new Uint8Array(await r.arrayBuffer());
-      if (b[0] === 0x1f && b[1] === 0x8b) b = new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-      return readLines(b, 'transportation_name', z, x, y);
-    }).catch(() => []));
-  }
-  return (await Promise.all(jobs)).flat().filter(f => f.props.name && (f.props.class === 'path' || f.props.class === 'track'));
+const osmCache = new Map();
+async function osmTile(z, x, y) {
+  const key = `${z}/${x}/${y}`;
+  if (!osmCache.has(key)) osmCache.set(key, (async () => {
+    osmTiles ||= fetch('https://tiles.openfreemap.org/planet').then(r => r.json()).then(j => j.tiles[0]);
+    const r = await fetch((await osmTiles).replace('{z}', z).replace('{x}', x).replace('{y}', y));
+    if (!r.ok) return { ways: [], names: [] };
+    let b = new Uint8Array(await r.arrayBuffer());
+    if (b[0] === 0x1f && b[1] === 0x8b) b = new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+    return {
+      ways: readFeatures(b, 'transportation', z, x, y, 2).flatMap(f => f.coords.map(c => ({ cls: f.props.class, coords: c }))),
+      names: readFeatures(b, 'transportation_name', z, x, y, 2).filter(f => f.props.name && (f.props.class === 'path' || f.props.class === 'track'))
+    };
+  })().catch(() => { osmCache.delete(key); return { ways: [], names: [] }; }));
+  return osmCache.get(key);
+}
+async function trailsAround(p, n) {
+  const z = 13, [cx, cy] = tileXY(p.point.lon, p.point.lat, z), jobs = [];
+  for (let dx = -n; dx <= n; dx++) for (let dy = -n; dy <= n; dy++) jobs.push(osmTile(z, cx + dx, cy + dy));
+  const all = await Promise.all(jobs);
+  return { ways: all.flatMap(t => t.ways), names: all.flatMap(t => t.names) };
 }
 async function findRoute(p) {
-  if (routeFor !== p.id) return;
-  // the specific part ("… - Current Creek"), then the whole name, then the approach ("Quandary Peak - …")
+  const saved = store.get('routes', {})[p.id];
+  if (saved) { if (routeFor === p.id) showRoute(p, saved); return; }
+  // the tour's own trails: the specific part ("… - Current Creek"), else the whole name, else the approach
   const parts = p.name.split(/\s+[-–—]\s+/);
   const sets = [words(parts.at(-1)), words(p.name), parts.length > 1 ? words(parts[0]) : []]
     .filter((w, i, a) => w.length && a.findIndex(o => o.join() === w.join()) === i);
-  let all = [];
-  try { all = await trailsNear(p); } catch { }
-  if (routeFor !== p.id) return;
-  const near = c => haversine(c, [p.point.lon, p.point.lat]) < 3600;
-  let hit = [];
-  for (const need of sets) {
-    hit = all.filter(f => { const have = new Set(words(f.props.name)); return need.every(w => have.has(w)) && f.coords.some(l => l.some(near)); });
-    if (hit.length) break;
+  let r = null, names = [];
+  for (const n of [2, 3]) {
+    let t;
+    try { t = await trailsAround(p, n); } catch { break; }
+    if (routeFor !== p.id) return;
+    let own = [];
+    for (const need of sets) { own = t.names.filter(f => { const have = new Set(words(f.props.name)); return need.every(w => have.has(w)); }); if (own.length) break; }
+    r = await planRoute({ pin: [p.point.lon, p.point.lat], pinElev: p.point.ft / FT, climb: p.vertical / FT, ways: t.ways, named: own.flatMap(f => f.coords), elevAt: c => sampleAt(c[0], c[1], 12).then(s => s?.elev ?? null) });
+    if (routeFor !== p.id) return;
+    if (r) { names = trailNames(r.line, t.names); break; }
   }
-  map.getSource('likely')?.setData({ type: 'FeatureCollection', features: hit.map(f => ({ type: 'Feature', geometry: { type: 'MultiLineString', coordinates: f.coords }, properties: {} })) });
-  showRouteNote([...new Set(hit.map(f => f.props.name))]);
+  const out = r ? { line: r.line.map(c => [+c[0].toFixed(5), +c[1].toFixed(5)]), length: r.length, names } : { none: true };
+  const all = store.get('routes', {}); all[p.id] = out; store.set('routes', all);
+  showRoute(p, out);
 }
-const geomCoords = g => g.type === 'LineString' ? g.coordinates : g.type === 'MultiLineString' ? g.coordinates.flat() : [];
-function showRouteNote(names) {
+// the named trails a route follows, most of its length first
+function trailNames(line, named) {
+  const count = new Map();
+  for (const c of line.filter((_, k) => k % 2 === 0)) {
+    let best = null, bd = 25;
+    for (const f of named) for (const l of f.coords) for (const q of l) { const d = Math.abs(q[0] - c[0]) * 80000 + Math.abs(q[1] - c[1]) * 111000; if (d < bd) { bd = d; best = f.props.name; } }
+    if (best) count.set(best, (count.get(best) || 0) + 1);
+  }
+  return [...count].sort((a, b) => b[1] - a[1]).filter(([, n]) => n >= 3).map(([k]) => k).slice(0, 3);
+}
+function showRoute(p, r) {
+  if (r.none || !r.line?.length) { drawRoute(null); showRouteNote('none'); return; }
+  drawRoute(r);
+  showRouteNote(r);
+  // the whole route in view (not while recording: then the map follows you)
+  if (!rec && r.line.length > 1) {
+    const bb = r.line.reduce((b, c) => [Math.min(b[0], c[0]), Math.min(b[1], c[1]), Math.max(b[2], c[0]), Math.max(b[3], c[1])], [180, 90, -180, -90]);
+    const wide = matchMedia('(min-width: 900px)').matches;
+    map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: wide ? 80 : { top: 110, bottom: 190, left: 40, right: 70 }, pitch: map.getPitch(), bearing: map.getBearing(), maxZoom: 15, duration: 900 });
+  }
+}
+function showRouteNote(r) {
   const el = document.getElementById('route-note');
   if (!el) return;
-  el.hidden = names == null;
-  if (names == null) return;
-  el.innerHTML = names.length ? `<i></i><span>Likely route: ${esc(names.slice(0, 3).join(', '))} <small>(OpenStreetMap)</small></span>` : '<span>No mapped trail carries this tour\'s name: follow the pin.</span>';
+  el.hidden = r == null;
+  if (r == null) return;
+  el.innerHTML = r === 'busy' ? '<span>Working out the route…</span>'
+    : r === 'none' ? '<span>No trail route found to this pin on OpenStreetMap.</span>'
+    : `<i></i><span><b>${mi(r.length)} mi</b> from the trailhead${r.names.length ? ` · ${esc(r.names.join(', '))}` : ''} <small>(worked out from OpenStreetMap)</small></span>`;
 }
 // The × on the picked-tour card: back to every pin at full strength
 function clearTour() {
   if (rec) return;
   state.tourId = null;
   markTour(null);
-  pulseAt(null); traceRoute(null);
+  traceRoute(null);
   shownTrip = null; baseTrack();
   pane = null;
   renderCard();
