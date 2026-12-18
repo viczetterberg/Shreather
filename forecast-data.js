@@ -548,3 +548,34 @@ Object.assign(globalThis, {
   POINT, ATWATER, loadSpots, loadResorts, resortById, nwsGrid, snowDepth, TZ, DAYS, POWDER_IN, ENSEMBLE_FROM_DAY, TEMP_SPREAD_F, MODELS, ENSEMBLES, HOURLY_VARS, leadOf, tempBiasAt, rollingTempBias, mstOf, flowSector,
   localKey, dateOf, hourOf, addDays, dow, dom, skiDay, getJSON, omQuery, getForecast, fetchAll, build,
 });
+
+/* ---------- the past 10 days at a spot: what fell, and how warm it got ----------
+   Open-Meteo's record of the last days (its models' analysis, past_days) for the spot's point and
+   height, turned into snow with the same rules as the forecast (SNOW.hour: rain/snow split by
+   temperature, Kuchera ratio) and summed by ski day, 6 pm to 6 pm, like the forecast's days.
+   Highs and lows are for the calendar day. Kept 3 hours (shr.<id>-history-v1). Oldest day first. */
+const HISTORY_DAYS = 10;
+async function pastWeather(r) {
+  const key = `shr.${r.id}-history-v1`;
+  try { const c = JSON.parse(localStorage.getItem(key)); if (c && Date.now() - c.at < 3 * 3600e3) return c.days; } catch { }
+  const tz = r.tz || TZ;
+  const q = omQuery({ past_days: HISTORY_DAYS, forecast_days: 1, hourly: 'precipitation,temperature_2m,temperature_700hPa' }, { ...r.point, tz });
+  const j = await getJSON(`https://api.open-meteo.com/v1/forecast?${q}`, 20000);
+  const h = j.hourly, today = localKey(new Date(), tz).slice(0, 10);
+  const skiDay = t => +t.slice(11, 13) >= 18 ? addDays(t.slice(0, 10), 1) : t.slice(0, 10);
+  const days = Array.from({ length: HISTORY_DAYS }, (_, i) => addDays(today, i - HISTORY_DAYS)).map(date => {
+    let snow = 0, water = 0, snowWater = 0, n = 0;
+    const temps = [];
+    h.time.forEach((t, i) => {
+      if (t.slice(0, 10) === date && h.temperature_2m[i] != null) temps.push(h.temperature_2m[i]);
+      if (skiDay(t) !== date) return;
+      const x = SNOW.hour({ water: h.precipitation[i], tempF: h.temperature_2m[i], temp700F: h.temperature_700hPa?.[i] }, 1, null);
+      if (!x) return;
+      n++; snow += x.snow; water += x.water; snowWater += x.water * x.frac;
+    });
+    return n < 18 ? { date, snow: null } : { date, snow, water, frac: water > 0.005 ? snowWater / water : null,
+      hi: temps.length ? Math.max(...temps) : null, lo: temps.length ? Math.min(...temps) : null };
+  });
+  try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), days })); } catch { }
+  return days;
+}

@@ -16,10 +16,20 @@ const chanceBg = c => c == null || c < 5 ? '' : `background: color-mix(in oklab,
 
 // ---------- renderers ----------
 // Next 15 days (snowbars.js)
+// Before today, off screen to the left (swipe right to see): the resort's measured days where it has
+// them (Alta's plot, SNOTEL), else the past 10 days from Open-Meteo's record (pastWeather)
+let lastSummary = null, pastWx = null;
 function renderSummary(b, res) {
-  $('summary').innerHTML = next15(b, pastDays(res, b));
-  $('legend').innerHTML = snowLegend();
+  lastSummary = [b, res];
+  const measured = pastDays(res, b), past = measured.length ? measured : pastWx || [];
+  $('summary').innerHTML = next15(b, past);
+  $('legend').innerHTML = snowLegend() + (past.length ? `<div class="past-note">← Swipe right for the past ${past.length} days: ${measured.length ? 'measured snow (SNOTEL)' : 'model record (Open-Meteo), snow, rain and the day\'s high/low'}</div>` : '');
+  document.querySelector('#s-summary h2').textContent = past.length ? `Past ${past.length} & next 15 days` : 'Next 15 days';
   fitStrips();
+}
+async function loadHistory() {
+  try { pastWx = await pastWeather(R); } catch { return; }
+  if (lastSummary && !pastDays(lastSummary[1], lastSummary[0]).length) renderSummary(...lastSummary);
 }
 
 // Day & night as a table you swipe sideways, one column per 12 hours under its date, with the row
@@ -533,7 +543,7 @@ async function load(force) {
   $('status').textContent = 'Loading…';
   $('refresh').classList.add('spin');
   try {
-    if (!R) { R = await resortById(RESORT_ID); renderHeader(); loadExtras(); if (location.hash) showTab(location.hash.slice(1)); }
+    if (!R) { R = await resortById(RESORT_ID); renderHeader(); loadExtras(); loadHistory(); if (location.hash) showTab(location.hash.slice(1)); }
     const show = res => {
       const b = build(res);
       renderSummary(b, res); renderPeriods(b); renderHourly(b); renderModels(b);

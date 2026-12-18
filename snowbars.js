@@ -68,11 +68,15 @@ function next15(b, past = [], { stacked = false } = {}) {
     return `<div class="tl-bar ${icon || 'one'}">${lab}<i class="t-${rain ? 'rain' : snowClass(p)}" style="height:${Math.max(3, Math.round(BAR_PX * (rain ? Math.max(v, 0.3) : v) / scale))}px"></i></div>`;
   };
   const pastMax = Math.max(max, ...past.map(d => d.snow || 0));
+  // Past days from a model's record (pastWeather) also carry water, the rain/snow split and the day's
+  // high and low: rain shows as rain, and the temperatures sit under the date
   const fell = past.map((d, i) => {
-    const v = d.snow, tot = v == null ? '–' : val(v);
-    return `<div class="tl-col past${i === 5 || i === 10 ? ' wk' : ''}${v == null || v < 0.5 ? ' dry' : ''}" role="group" aria-label="${dow(d.date)} ${dom(d.date)}: ${tot}">
-      <div class="tl-plot"><b class="tl-tot${(v ?? 0) >= POWDER_IN - 0.5 ? ' c-pow' : ''}">${tot}</b><div class="tl-bars">${v == null ? bar(null) : bar({ snow: v }, '', pastMax)}</div></div>
-      <div class="tl-day">${day(d)}</div>
+    const v = d.snow, rain = d.water != null && precipType(d) === 'rain' && d.water >= 0.01;
+    const tot = v == null ? '–' : rain && v < 0.5 ? 'R' : val(v);
+    const temp = d.hi != null ? `<div class="tl-temp">${Math.round(d.hi)}°<span>${Math.round(d.lo)}°</span></div>` : '';
+    return `<div class="tl-col past${i === past.length - 5 || i === past.length - 10 ? ' wk' : ''}${(v == null || v < 0.5) && !rain ? ' dry' : ''}" role="group" aria-label="${dow(d.date)} ${dom(d.date)}: ${tot}${temp ? `, high ${Math.round(d.hi)}°, low ${Math.round(d.lo)}°` : ''}">
+      <div class="tl-plot"><b class="tl-tot${(v ?? 0) >= POWDER_IN - 0.5 ? ' c-pow' : ''}">${tot}</b><div class="tl-bars">${v == null ? bar(null) : bar(d.water != null ? d : { snow: v }, '', pastMax)}</div></div>
+      <div class="tl-day">${day(d)}</div>${temp}
     </div>`;
   }).join('');
   return `<div class="st-scroll nx-scroll${past.length ? ' has-past' : ''}"><div class="tl nx-days">${fell}${b.days.map((d, i) => {
