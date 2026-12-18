@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Forecast · Shreather</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-152.png">
+  <link rel="manifest" href="manifest.json">
+  <style>@view-transition{navigation:auto}</style>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="forecast.css">
+  <link rel="stylesheet" href="shreather.css">
+</head>
+<body class="page fc" data-sec="resorts">
+  <header class="topbar">
+    <a href="resorts.html" class="icon-btn" data-up aria-label="All resorts"><i data-icon="back"></i></a>
+    <div class="topbar-title">
+      <span id="badge" class="badge"></span>
+      <div><div class="title-row"><h1 id="rname">&nbsp;</h1><span id="social"></span></div><p class="sub" id="status">Loading…</p></div>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn star" id="star" aria-pressed="false" aria-label="Star"></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Light mode"></button>
+      <button class="icon-btn" id="refresh" aria-label="Refresh forecast"><i data-icon="refresh"></i></button>
+    </div>
+  </header>
+  <nav class="tabs" role="tablist" aria-label="Forecast">
+    <a href="#snow" role="tab" data-tab="snow" aria-selected="true">Snow</a><a href="#hourly" role="tab" data-tab="hourly">Hourly</a><a href="#cams" role="tab" data-tab="cams">Cams</a><a href="#map" role="tab" data-tab="map" hidden>Map</a><a href="#report" role="tab" data-tab="report">Report</a><a href="#models" role="tab" data-tab="models">Models</a>
+  </nav>
+
+  <div id="facts" class="facts"></div>
+  <div id="alerts"></div>
+
+  <main class="page-main">
+    <div class="tab-panel" id="t-snow" role="tabpanel">
+      <section class="card nx" id="s-summary">
+        <div class="card-head"><h2>Next 15 days</h2><span id="opening"></span></div>
+        <div id="summary"><div class="skeleton sk-block"></div></div>
+        <div id="legend"></div>
+      </section>
+
+      <section class="card" id="s-periods">
+        <div class="card-head"><h2>Day &amp; night</h2></div>
+        <div id="periods"><div class="skeleton sk-block"></div></div>
+      </section>
+
+      <section class="card" id="s-video" hidden>
+        <div class="card-head"><h2>Weather video</h2><a class="muted vid-src" id="video-src" target="_blank" rel="noopener"></a></div>
+        <div id="video"></div>
+      </section>
+
+      <section class="card" id="s-social" hidden>
+        <div class="card-head"><h2>UDOT Cottonwoods</h2><a class="ig-head" id="ig-src" target="_blank" rel="noopener" aria-label="@udotcottonwoods on Instagram"><i data-icon="instagram"></i>@udotcottonwoods</a></div>
+        <div class="ig-strip" id="ig-strip"></div>
+      </section>
+    </div>
+
+    <div class="tab-panel" id="t-hourly" role="tabpanel" hidden>
+      <section class="card" id="s-hourly">
+        <div class="card-head"><h2>Hourly</h2><span class="muted" id="hourly-day"></span></div>
+        <div id="jump" class="segmented" role="tablist" aria-label="Day"></div>
+        <div id="hourly" class="hourly"></div>
+      </section>
+    </div>
+
+    <div class="tab-panel" id="t-cams" role="tabpanel" hidden>
+      <div id="cams" class="cams"></div>
+    </div>
+
+    <div class="tab-panel" id="t-map" role="tabpanel" hidden>
+      <div class="tmap">
+        <div class="tm-scroll" id="tm-scroll"><img id="tm-img" alt="" decoding="async" draggable="false"></div>
+        <div class="tm-bar"><button class="icon-btn" id="tm-out" aria-label="Zoom out"><i data-icon="zoomOut"></i></button><button class="icon-btn" id="tm-in" aria-label="Zoom in"><i data-icon="zoomIn"></i></button><a class="icon-btn" id="tm-pdf" target="_blank" rel="noopener" aria-label="Trail map PDF"></a></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="t-report" role="tabpanel" hidden>
+      <section class="card" id="s-observed">
+        <div class="card-head"><h2>What fell</h2><span class="pill" id="alta24" hidden></span></div>
+        <div id="observed"></div>
+      </section>
+      <section class="card" id="s-afd">
+        <div class="card-head"><h2>NWS discussion</h2></div>
+        <div id="afd" class="afd"></div>
+      </section>
+    </div>
+
+    <div class="tab-panel" id="t-models" role="tabpanel" hidden>
+      <section class="card" id="s-models">
+        <div class="card-head"><h2>Models</h2></div>
+        <div id="cumulative" class="cumulative"></div>
+        <div id="models" class="scroll-x"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="snow.js"></script>
+  <script src="forecast-data.js"></script>
+  <script src="snowbars.js"></script>
+  <script src="avalanche.js"></script>
+  <script src="spots.js"></script>
+  <script src="forecast.js"></script>
+</body>
+</html>

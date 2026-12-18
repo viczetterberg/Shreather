@@ -1,13 +1,13 @@
 {
-  "name": "Northeast Backcountry Skiing",
+  "name": "Shreather",
   "short_name": "Shreather",
-  "description": "Real-time snow conditions for backcountry skiing tours across New England and New York",
-  "start_url": "/Shreather/",
+  "description": "Snow forecasts, a 3D slope map and avalanche ratings for backcountry tours and ski resorts in the Northeast, Colorado and Utah",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#0a0a0f",
-  "theme_color": "#00d4ff",
+  "background_color": "#0f1117",
+  "theme_color": "#0f1117",
   "orientation": "portrait-primary",
-  "scope": "/Shreather/",
+  "scope": "./",
   "icons": [
     {
       "src": "icons/icon-72.png",
@@ -58,12 +58,23 @@
       "purpose": "any maskable"
     }
   ],
-  "categories": ["weather", "sports"],
+  "categories": [
+    "weather",
+    "sports"
+  ],
   "shortcuts": [
     {
-      "name": "View Favorites",
-      "url": "/Shreather/?filter=favorites",
-      "description": "View your favorite ski tours"
+      "name": "Map",
+      "url": "./backcountry.html",
+      "description": "3D terrain map"
+    },
+    {
+      "name": "Tours",
+      "url": "./tours.html"
+    },
+    {
+      "name": "Resorts",
+      "url": "./resorts.html"
     }
   ]
 }

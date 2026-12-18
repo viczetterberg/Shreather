@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Map · Shreather</title>
+  <style>@view-transition{navigation:auto}</style>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="lib/maplibre-gl-5.24.0.css">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-152.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="backcountry.css">
+  <link rel="stylesheet" href="shreather.css">
+</head>
+<body class="bc full" data-sec="map">
+  <div id="map"></div>
+  <div id="map-error" class="map-error" role="alert" hidden></div>
+
+  <header class="bc-top">
+    <a href="./" class="map-btn" data-up aria-label="Home"><i data-icon="back"></i></a>
+    <button id="avy-btn" class="avy-btn" aria-haspopup="dialog" aria-controls="avy-sheet">
+      <span class="avy-btn-label">Avalanche</span>
+      <b id="avy-level">…</b>
+    </button>
+    <button id="focus-btn" class="map-btn focus-btn" aria-pressed="false" title="Focus: fade the shading so the pins stand out"><i data-icon="focus"></i><span>Focus</span></button>
+  </header>
+
+  <!-- the map's colour keys, on the map itself -->
+  <div id="map-key" class="map-key" aria-label="Map key">
+    <div id="legend" class="key-row"></div>
+  </div>
+
+  <!-- bottom of the map: the menu button, and the picked tour -->
+  <div class="bc-bottom">
+    <button id="menu-btn" class="map-btn menu-btn" aria-controls="panel" aria-expanded="false"><i data-icon="menu"></i><span>Menu</span></button>
+    <div id="tour-mini" class="tour-mini" hidden>
+      <button id="tm-open" class="tm-open" aria-label="Open the tour"></button>
+      <button id="tm-clear" class="tm-clear" aria-label="Clear the tour"><i data-icon="close"></i></button>
+    </div>
+  </div>
+
+  <!-- the menu: closed until asked for, one page at a time (Menu › Tours › canyon › tour, Base map, Shading › Rose, Layers) -->
+  <aside id="panel" class="sheet" data-state="closed" aria-label="Menu">
+    <div class="sheet-handle" id="sheet-handle" aria-hidden="true"><span></span></div>
+    <header class="pnl-head">
+      <button id="pnl-back" class="icon-btn" aria-label="Back"><i data-icon="back"></i></button>
+      <h2 id="pnl-title">Menu</h2>
+      <button id="pnl-close" class="icon-btn" aria-label="Close"><i data-icon="close"></i></button>
+    </header>
+
+    <section id="pg-root" class="tab">
+      <nav class="mlist" aria-label="Menu">
+        <button class="mrow" data-go="tours"><i data-icon="mountain"></i><span>Tours</span><em id="m-tours"></em></button>
+        <button class="mrow" data-go="plan" id="m-plan-row" hidden><i data-icon="route"></i><span>Tour</span><em id="m-plan"></em></button>
+        <button class="mrow" data-go="base"><i data-icon="map"></i><span>Base map</span><em id="m-base"></em></button>
+        <button class="mrow" data-go="shade"><i data-icon="slope"></i><span>Shading</span><em id="m-shade"></em></button>
+        <button class="mrow" data-go="layers"><i data-icon="layers"></i><span>Layers</span><em id="m-layers"></em></button>
+      </nav>
+      <nav class="mlinks" aria-label="Sections">
+        <a href="./" data-up><i data-icon="home"></i><span>Home</span></a>
+        <a href="resorts.html" data-up><i data-icon="lift"></i><span>Resorts</span></a>
+        <a href="tours.html" data-up><i data-icon="mountain"></i><span>Tours</span></a>
+      </nav>
+    </section>
+
+    <section id="pg-tours" class="tab" hidden><nav id="area-list" class="mlist" aria-label="States"></nav></section>
+
+    <section id="pg-area" class="tab" hidden><ul id="tour-list" class="tour-list"><li class="muted">Loading tours…</li></ul></section>
+
+    <section id="pg-plan" class="tab" hidden>
+      <div id="tc-empty" class="tc-empty"><i data-icon="mountain"></i><span>Tap a tour pin</span></div>
+      <div id="tc" hidden>
+        <div class="tc-head"><h3 id="tc-name"></h3><span id="tc-chip"></span></div>
+        <div id="tc-status"></div>
+        <div id="route-stats" class="tc-stats"></div>
+        <div class="tc-actions">
+          <button class="tc-act go" data-act="start" aria-pressed="false"><i data-icon="play"></i><span>Start tour</span></button>
+          <button class="tc-act" data-act="past" aria-pressed="false"><i data-icon="history"></i><span>Past tours</span></button>
+          <button class="tc-act" data-act="learn" aria-pressed="false"><i data-icon="info"></i><span>Learn more</span></button>
+        </div>
+        <div id="tc-rec" class="tc-pane" hidden></div>
+        <div id="tc-past" class="tc-pane" hidden></div>
+        <div id="tc-learn" class="tc-pane" hidden>
+          <div id="profile" hidden></div><div id="route-checks" hidden></div>
+          <div id="tour-guide" class="guide"></div>
+        </div>
+        <div class="offline-row"><button id="save-offline" class="cta"><i data-icon="save"></i><span></span></button></div>
+      </div>
+    </section>
+
+    <section id="pg-base" class="tab" hidden>
+      <div class="mlist" role="radiogroup" aria-label="Base map">
+        <button class="mrow opt" role="radio" data-base="photo"><span>Photo</span><b class="chk"></b></button>
+        <button class="mrow opt" role="radio" data-base="topo"><span>Topo</span><b class="chk"></b></button>
+      </div>
+    </section>
+
+    <section id="pg-shade" class="tab" hidden>
+      <div class="mlist" role="radiogroup" aria-label="Terrain shading">
+        <button class="mrow opt" role="radio" data-mode="none"><span>Off</span><b class="chk"></b></button>
+        <button class="mrow opt" role="radio" data-mode="slope"><span>Slope</span><b class="chk"></b></button>
+        <button class="mrow opt" role="radio" data-mode="aspect"><span>Aspect</span><b class="chk"></b></button>
+        <button class="mrow opt" role="radio" data-mode="match" data-go="rose"><span>Rose</span><em id="m-rose"></em><b class="chk"></b></button>
+      </div>
+    </section>
+
+    <section id="pg-rose" class="tab" hidden>
+      <svg id="rose" class="rose" viewBox="-124 -124 248 248" role="group" aria-label="Avalanche rose"></svg>
+      <div class="rose-bar">
+        <div class="stepper" aria-label="Min slope"><button id="ms-down" aria-label="Lower min slope">−</button><output id="minslope">30°</output><button id="ms-up" aria-label="Raise min slope">+</button></div>
+        <button data-rose="all">All</button><button data-rose="none">Clear</button>
+      </div>
+      <p class="rose-count muted" id="rose-count"></p>
+    </section>
+
+    <section id="pg-layers" class="tab" hidden>
+      <div class="mlist" aria-label="Layers">
+        <button class="mrow opt" data-layer="zones" aria-pressed="true"><span>Avalanche zones</span><b class="sw"></b></button>
+        <button class="mrow opt" data-layer="resorts" aria-pressed="true"><span>Resorts</span><b class="sw"></b></button>
+      </div>
+    </section>
+  </aside>
+
+  <div id="avy-sheet" class="avy-sheet" role="dialog" aria-modal="true" aria-labelledby="avy-title" hidden>
+    <div class="avy-inner">
+      <header class="avy-head">
+        <h2 id="avy-title">Avalanche</h2>
+        <span class="muted" id="avy-sub"></span>
+        <button id="avy-close" class="icon-btn" aria-label="Close"><i data-icon="close"></i></button>
+      </header>
+      <div id="avy-body" class="avy-body"><div class="skeleton" style="height:120px"></div></div>
+    </div>
+  </div>
+
+  <div id="readout" class="readout" aria-live="off"></div>
+
+  <script src="lib/maplibre-gl-5.24.0.js"></script>
+  <script src="dem.js"></script>
+  <script src="snow.js"></script>
+  <script src="forecast-data.js"></script>
+  <script src="avalanche.js"></script>
+  <script src="spots.js"></script>
+  <script src="app.js"></script>
+  <script src="risk.js"></script>
+</body>
+</html>

@@ -1,0 +1,4110 @@
+{
+ "what": "Every Shreather spot: ski resorts (kind resort, with their passes) and backcountry tours (kind bc). point is the forecast point; ft its elevation. vertical and maxPitch are the tour or resort figures from Shreather. Alta, Snowbird, Brighton and Solitude carry the Wasatch BC Atlas setup (SNOTEL, NWS grid, cams, trail map, measured calibration).",
+ "sources": {
+  "ne-bc": "Best Backcountry Skiing in the Northeast, David Goodman",
+  "co-bc": "Backcountry Ski & Snowboard Routes: Colorado, Brittany & Frank Konsella",
+  "ikon": "Ikon Pass",
+  "epic": "Epic Pass",
+  "indy": "Indy Pass"
+ },
+ "spots": [
+  {
+   "id": "mt-cardigan",
+   "old": 1,
+   "name": "Mt. Cardigan",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Western NH",
+   "point": {
+    "lat": 43.6497,
+    "lon": -71.9148,
+    "ft": 3155
+   },
+   "vertical": 1900,
+   "maxPitch": 25,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "mt-monadnock",
+   "old": 2,
+   "name": "Mt. Monadnock",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Southern NH",
+   "point": {
+    "lat": 42.8612,
+    "lon": -72.1092,
+    "ft": 3165
+   },
+   "vertical": 1800,
+   "maxPitch": 28,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "mt-moosilauke",
+   "old": 3,
+   "name": "Mt. Moosilauke",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Western Whites",
+   "point": {
+    "lat": 44.0245,
+    "lon": -71.8309,
+    "ft": 4802
+   },
+   "vertical": 3200,
+   "maxPitch": 32,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "mt-chocorua",
+   "old": 4,
+   "name": "Mt. Chocorua",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Sandwich Range",
+   "point": {
+    "lat": 43.9542,
+    "lon": -71.2734,
+    "ft": 3490
+   },
+   "vertical": 2400,
+   "maxPitch": 30,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "cannon-mountain",
+   "old": 5,
+   "name": "Cannon Mountain",
+   "kind": "resort",
+   "state": "NH",
+   "region": "Franconia",
+   "point": {
+    "lat": 44.1565,
+    "lon": -71.6984,
+    "ft": 4080
+   },
+   "vertical": 2180,
+   "maxPitch": 35,
+   "difficulty": "difficult",
+   "passes": [
+    "indy"
+   ],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "mt-garfield",
+   "old": 6,
+   "name": "Mt. Garfield",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Franconia",
+   "point": {
+    "lat": 44.187,
+    "lon": -71.6109,
+    "ft": 4500
+   },
+   "vertical": 3000,
+   "maxPitch": 30,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "carter-notch-hut-tours",
+   "old": 7,
+   "name": "Carter Notch Hut Tours",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Carter Range",
+   "point": {
+    "lat": 44.2592,
+    "lon": -71.1958,
+    "ft": 3388
+   },
+   "vertical": 1800,
+   "maxPitch": 22,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "wildcat-valley-trail",
+   "old": 8,
+   "name": "Wildcat Valley Trail",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Carter Range",
+   "point": {
+    "lat": 44.2631,
+    "lon": -71.2392,
+    "ft": 4422
+   },
+   "vertical": 2100,
+   "maxPitch": 28,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "doublehead-ski-trail",
+   "old": 9,
+   "name": "Doublehead Ski Trail",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Jackson",
+   "point": {
+    "lat": 44.1317,
+    "lon": -71.1103,
+    "ft": 3053
+   },
+   "vertical": 1573,
+   "maxPitch": 28,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "avalanche-brook-trail",
+   "old": 10,
+   "name": "Avalanche Brook Trail",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Mt. Washington",
+   "point": {
+    "lat": 44.2706,
+    "lon": -71.3033,
+    "ft": 4000
+   },
+   "vertical": 1800,
+   "maxPitch": 25,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "pinkham-notch-tours",
+   "old": 11,
+   "name": "Pinkham Notch Tours",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Mt. Washington",
+   "point": {
+    "lat": 44.2572,
+    "lon": -71.2533,
+    "ft": 2032
+   },
+   "vertical": 800,
+   "maxPitch": 18,
+   "difficulty": "easy",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "gulf-of-slides",
+   "old": 12,
+   "name": "Gulf of Slides",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Mt. Washington",
+   "point": {
+    "lat": 44.2567,
+    "lon": -71.2553,
+    "ft": 4100
+   },
+   "vertical": 2100,
+   "maxPitch": 40,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "sherburne-ski-trail",
+   "old": 13,
+   "name": "Sherburne Ski Trail",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Mt. Washington",
+   "point": {
+    "lat": 44.2631,
+    "lon": -71.2748,
+    "ft": 3950
+   },
+   "vertical": 1918,
+   "maxPitch": 30,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "tuckerman-ravine",
+   "old": 14,
+   "name": "Tuckerman Ravine",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Mt. Washington",
+   "point": {
+    "lat": 44.2631,
+    "lon": -71.2748,
+    "ft": 4400
+   },
+   "vertical": 2400,
+   "maxPitch": 50,
+   "difficulty": "extreme",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "great-gulf",
+   "old": 15,
+   "name": "Great Gulf",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Mt. Washington",
+   "point": {
+    "lat": 44.2867,
+    "lon": -71.285,
+    "ft": 4000
+   },
+   "vertical": 2000,
+   "maxPitch": 35,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "oakes-gulf",
+   "old": 16,
+   "name": "Oakes Gulf",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Mt. Washington",
+   "point": {
+    "lat": 44.25,
+    "lon": -71.2917,
+    "ft": 4600
+   },
+   "vertical": 2400,
+   "maxPitch": 42,
+   "difficulty": "extreme",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "zealand-falls-hut-tour",
+   "old": 17,
+   "name": "Zealand Falls Hut Tour",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Pemigewasset",
+   "point": {
+    "lat": 44.1956,
+    "lon": -71.4942,
+    "ft": 2630
+   },
+   "vertical": 800,
+   "maxPitch": 15,
+   "difficulty": "easy",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "zealand-notch-tours",
+   "old": 18,
+   "name": "Zealand Notch Tours",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Pemigewasset",
+   "point": {
+    "lat": 44.19,
+    "lon": -71.48,
+    "ft": 2500
+   },
+   "vertical": 700,
+   "maxPitch": 12,
+   "difficulty": "easy",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "pemigewasset-river-tours",
+   "old": 19,
+   "name": "Pemigewasset River Tours",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Pemigewasset",
+   "point": {
+    "lat": 44.15,
+    "lon": -71.55,
+    "ft": 2000
+   },
+   "vertical": 500,
+   "maxPitch": 10,
+   "difficulty": "easy",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "greeley-ponds",
+   "old": 20,
+   "name": "Greeley Ponds",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Kancamagus",
+   "point": {
+    "lat": 44.0167,
+    "lon": -71.5167,
+    "ft": 2200
+   },
+   "vertical": 600,
+   "maxPitch": 12,
+   "difficulty": "easy",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "easy-day-trips-white-mtns",
+   "old": 21,
+   "name": "Easy Day Trips (White Mtns)",
+   "kind": "bc",
+   "state": "NH",
+   "region": "White Mountains",
+   "point": {
+    "lat": 44.2,
+    "lon": -71.4,
+    "ft": 2500
+   },
+   "vertical": 800,
+   "maxPitch": 15,
+   "difficulty": "easy",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "loon-mountain",
+   "old": 64,
+   "name": "Loon Mountain",
+   "kind": "resort",
+   "state": "NH",
+   "region": "Lincoln",
+   "point": {
+    "lat": 44.0346,
+    "lon": -71.6208,
+    "ft": 3050
+   },
+   "vertical": 2100,
+   "maxPitch": 35,
+   "difficulty": "difficult",
+   "passes": [
+    "ikon"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "mount-sunapee",
+   "old": 65,
+   "name": "Mount Sunapee",
+   "kind": "resort",
+   "state": "NH",
+   "region": "Newbury",
+   "point": {
+    "lat": 43.3141,
+    "lon": -72.0744,
+    "ft": 2743
+   },
+   "vertical": 1510,
+   "maxPitch": 32,
+   "difficulty": "moderate",
+   "passes": [
+    "ikon",
+    "epic"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "cranmore-mountain",
+   "old": 66,
+   "name": "Cranmore Mountain",
+   "kind": "resort",
+   "state": "NH",
+   "region": "North Conway",
+   "point": {
+    "lat": 44.0576,
+    "lon": -71.0928,
+    "ft": 2000
+   },
+   "vertical": 1200,
+   "maxPitch": 30,
+   "difficulty": "moderate",
+   "passes": [
+    "ikon"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "attitash-mountain",
+   "old": 67,
+   "name": "Attitash Mountain",
+   "kind": "resort",
+   "state": "NH",
+   "region": "Bartlett",
+   "point": {
+    "lat": 44.0465,
+    "lon": -71.2312,
+    "ft": 2350
+   },
+   "vertical": 1750,
+   "maxPitch": 35,
+   "difficulty": "difficult",
+   "passes": [
+    "epic"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "wildcat-mountain",
+   "old": 68,
+   "name": "Wildcat Mountain",
+   "kind": "resort",
+   "state": "NH",
+   "region": "Pinkham Notch",
+   "point": {
+    "lat": 44.27,
+    "lon": -71.21,
+    "ft": 4422
+   },
+   "vertical": 2112,
+   "maxPitch": 38,
+   "difficulty": "expert",
+   "passes": [
+    "epic"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "crotched-mountain",
+   "old": 69,
+   "name": "Crotched Mountain",
+   "kind": "resort",
+   "state": "NH",
+   "region": "Bennington",
+   "point": {
+    "lat": 42.9981,
+    "lon": -71.874,
+    "ft": 2066
+   },
+   "vertical": 875,
+   "maxPitch": 28,
+   "difficulty": "moderate",
+   "passes": [
+    "epic"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "waterville-valley",
+   "old": 70,
+   "name": "Waterville Valley",
+   "kind": "resort",
+   "state": "NH",
+   "region": "Waterville Valley",
+   "point": {
+    "lat": 43.9673,
+    "lon": -71.5581,
+    "ft": 4004
+   },
+   "vertical": 2020,
+   "maxPitch": 35,
+   "difficulty": "difficult",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "pats-peak",
+   "old": 71,
+   "name": "Pats Peak",
+   "kind": "resort",
+   "state": "NH",
+   "region": "Henniker",
+   "point": {
+    "lat": 43.2,
+    "lon": -71.56,
+    "ft": 1800
+   },
+   "vertical": 770,
+   "maxPitch": 28,
+   "difficulty": "moderate",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "dartmouth-skiway",
+   "old": 72,
+   "name": "Dartmouth Skiway",
+   "kind": "resort",
+   "state": "NH",
+   "region": "Lyme",
+   "point": {
+    "lat": 43.787,
+    "lon": -72.1004,
+    "ft": 2500
+   },
+   "vertical": 968,
+   "maxPitch": 30,
+   "difficulty": "moderate",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "black-mountain",
+   "old": 73,
+   "name": "Black Mountain",
+   "kind": "resort",
+   "state": "NH",
+   "region": "Jackson",
+   "point": {
+    "lat": 44.0554,
+    "lon": -71.1525,
+    "ft": 1750
+   },
+   "vertical": 1100,
+   "maxPitch": 30,
+   "difficulty": "moderate",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "tenney-mountain",
+   "old": 74,
+   "name": "Tenney Mountain",
+   "kind": "resort",
+   "state": "NH",
+   "region": "Plymouth",
+   "point": {
+    "lat": 43.7359,
+    "lon": -71.7934,
+    "ft": 2070
+   },
+   "vertical": 1450,
+   "maxPitch": 35,
+   "difficulty": "difficult",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "stratton-pond",
+   "old": 22,
+   "name": "Stratton Pond",
+   "kind": "bc",
+   "state": "VT",
+   "region": "Southern VT",
+   "point": {
+    "lat": 43.0833,
+    "lon": -72.9333,
+    "ft": 2600
+   },
+   "vertical": 600,
+   "maxPitch": 12,
+   "difficulty": "easy",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "skyline-trail",
+   "old": 23,
+   "name": "Skyline Trail",
+   "kind": "bc",
+   "state": "VT",
+   "region": "Southern VT",
+   "point": {
+    "lat": 43.15,
+    "lon": -72.9,
+    "ft": 3900
+   },
+   "vertical": 2200,
+   "maxPitch": 28,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "mt-moosalamoo",
+   "old": 24,
+   "name": "Mt. Moosalamoo",
+   "kind": "bc",
+   "state": "VT",
+   "region": "Central VT",
+   "point": {
+    "lat": 43.9333,
+    "lon": -73.0167,
+    "ft": 2640
+   },
+   "vertical": 1200,
+   "maxPitch": 20,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "breadloaf-wilderness-norske-trail",
+   "old": 25,
+   "name": "Breadloaf Wilderness/Norske Trail",
+   "kind": "bc",
+   "state": "VT",
+   "region": "Central VT",
+   "point": {
+    "lat": 43.9667,
+    "lon": -72.95,
+    "ft": 3800
+   },
+   "vertical": 1600,
+   "maxPitch": 22,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "woodward-mountain-trail",
+   "old": 26,
+   "name": "Woodward Mountain Trail",
+   "kind": "bc",
+   "state": "VT",
+   "region": "Central VT",
+   "point": {
+    "lat": 44,
+    "lon": -72.9,
+    "ft": 3100
+   },
+   "vertical": 1400,
+   "maxPitch": 25,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "bolton-trapp-trail",
+   "old": 27,
+   "name": "Bolton-Trapp Trail",
+   "kind": "bc",
+   "state": "VT",
+   "region": "Northern VT",
+   "point": {
+    "lat": 44.4167,
+    "lon": -72.8667,
+    "ft": 3200
+   },
+   "vertical": 1200,
+   "maxPitch": 20,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "long-trail-monroe-skyline",
+   "old": 28,
+   "name": "Long Trail - Monroe Skyline",
+   "kind": "bc",
+   "state": "VT",
+   "region": "Northern VT",
+   "point": {
+    "lat": 44.3,
+    "lon": -72.85,
+    "ft": 4000
+   },
+   "vertical": 2500,
+   "maxPitch": 30,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "camel-s-hump",
+   "old": 29,
+   "name": "Camel's Hump",
+   "kind": "bc",
+   "state": "VT",
+   "region": "Northern VT",
+   "point": {
+    "lat": 44.3194,
+    "lon": -72.8861,
+    "ft": 4083
+   },
+   "vertical": 2800,
+   "maxPitch": 35,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "lake-willoughby",
+   "old": 30,
+   "name": "Lake Willoughby",
+   "kind": "bc",
+   "state": "VT",
+   "region": "Northeast Kingdom",
+   "point": {
+    "lat": 44.75,
+    "lon": -72.0333,
+    "ft": 2600
+   },
+   "vertical": 1400,
+   "maxPitch": 35,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "big-jay",
+   "old": 31,
+   "name": "Big Jay",
+   "kind": "bc",
+   "state": "VT",
+   "region": "Jay Peak",
+   "point": {
+    "lat": 44.95,
+    "lon": -72.5167,
+    "ft": 3800
+   },
+   "vertical": 2000,
+   "maxPitch": 35,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "bruce-trail",
+   "old": 32,
+   "name": "Bruce Trail",
+   "kind": "bc",
+   "state": "VT",
+   "region": "Mt. Mansfield",
+   "point": {
+    "lat": 44.5433,
+    "lon": -72.8142,
+    "ft": 4393
+   },
+   "vertical": 2600,
+   "maxPitch": 38,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "teardrop-trail",
+   "old": 33,
+   "name": "Teardrop Trail",
+   "kind": "bc",
+   "state": "VT",
+   "region": "Mt. Mansfield",
+   "point": {
+    "lat": 44.5433,
+    "lon": -72.8142,
+    "ft": 4000
+   },
+   "vertical": 2200,
+   "maxPitch": 40,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "skytop-trail",
+   "old": 34,
+   "name": "Skytop Trail",
+   "kind": "bc",
+   "state": "VT",
+   "region": "Mt. Mansfield",
+   "point": {
+    "lat": 44.5433,
+    "lon": -72.8142,
+    "ft": 4000
+   },
+   "vertical": 2000,
+   "maxPitch": 35,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "steeple-trail",
+   "old": 35,
+   "name": "Steeple Trail",
+   "kind": "bc",
+   "state": "VT",
+   "region": "Mt. Mansfield",
+   "point": {
+    "lat": 44.5433,
+    "lon": -72.8142,
+    "ft": 3800
+   },
+   "vertical": 1800,
+   "maxPitch": 38,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "nebraska-notch",
+   "old": 36,
+   "name": "Nebraska Notch",
+   "kind": "bc",
+   "state": "VT",
+   "region": "Mt. Mansfield",
+   "point": {
+    "lat": 44.5,
+    "lon": -72.8333,
+    "ft": 2800
+   },
+   "vertical": 800,
+   "maxPitch": 18,
+   "difficulty": "easy",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "stratton-mountain",
+   "old": 75,
+   "name": "Stratton Mountain",
+   "kind": "resort",
+   "state": "VT",
+   "region": "Southern VT",
+   "point": {
+    "lat": 43.0865,
+    "lon": -72.9259,
+    "ft": 3940
+   },
+   "vertical": 2003,
+   "maxPitch": 38,
+   "difficulty": "difficult",
+   "passes": [
+    "ikon"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "sugarbush-resort",
+   "old": 76,
+   "name": "Sugarbush Resort",
+   "kind": "resort",
+   "state": "VT",
+   "region": "Warren",
+   "point": {
+    "lat": 44.12,
+    "lon": -72.83,
+    "ft": 4083
+   },
+   "vertical": 2650,
+   "maxPitch": 38,
+   "difficulty": "expert",
+   "passes": [
+    "ikon"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "killington",
+   "old": 77,
+   "name": "Killington",
+   "kind": "resort",
+   "state": "VT",
+   "region": "Killington",
+   "point": {
+    "lat": 43.6045,
+    "lon": -72.8201,
+    "ft": 4229
+   },
+   "vertical": 3050,
+   "maxPitch": 40,
+   "difficulty": "expert",
+   "passes": [
+    "ikon"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "stowe-mountain",
+   "old": 78,
+   "name": "Stowe Mountain",
+   "kind": "resort",
+   "state": "VT",
+   "region": "Stowe",
+   "point": {
+    "lat": 44.5297,
+    "lon": -72.7793,
+    "ft": 4395
+   },
+   "vertical": 2360,
+   "maxPitch": 40,
+   "difficulty": "expert",
+   "passes": [
+    "ikon",
+    "epic"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "okemo-mountain",
+   "old": 79,
+   "name": "Okemo Mountain",
+   "kind": "resort",
+   "state": "VT",
+   "region": "Ludlow",
+   "point": {
+    "lat": 43.4008,
+    "lon": -72.7167,
+    "ft": 3344
+   },
+   "vertical": 2200,
+   "maxPitch": 35,
+   "difficulty": "difficult",
+   "passes": [
+    "ikon",
+    "epic"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "mount-snow",
+   "old": 80,
+   "name": "Mount Snow",
+   "kind": "resort",
+   "state": "VT",
+   "region": "West Dover",
+   "point": {
+    "lat": 42.959,
+    "lon": -72.9237,
+    "ft": 3600
+   },
+   "vertical": 1700,
+   "maxPitch": 35,
+   "difficulty": "difficult",
+   "passes": [
+    "ikon",
+    "epic"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "jay-peak",
+   "old": 81,
+   "name": "Jay Peak",
+   "kind": "resort",
+   "state": "VT",
+   "region": "Jay",
+   "point": {
+    "lat": 44.9245,
+    "lon": -72.5257,
+    "ft": 3862
+   },
+   "vertical": 2153,
+   "maxPitch": 40,
+   "difficulty": "expert",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "burke-mountain",
+   "old": 82,
+   "name": "Burke Mountain",
+   "kind": "resort",
+   "state": "VT",
+   "region": "East Burke",
+   "point": {
+    "lat": 44.5712,
+    "lon": -71.8923,
+    "ft": 3258
+   },
+   "vertical": 2011,
+   "maxPitch": 35,
+   "difficulty": "difficult",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "bolton-valley",
+   "old": 83,
+   "name": "Bolton Valley",
+   "kind": "resort",
+   "state": "VT",
+   "region": "Bolton",
+   "point": {
+    "lat": 44.4492,
+    "lon": -72.8396,
+    "ft": 3150
+   },
+   "vertical": 1704,
+   "maxPitch": 32,
+   "difficulty": "difficult",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "magic-mountain",
+   "old": 84,
+   "name": "Magic Mountain",
+   "kind": "resort",
+   "state": "VT",
+   "region": "Londonderry",
+   "point": {
+    "lat": 43.2,
+    "lon": -72.77,
+    "ft": 2850
+   },
+   "vertical": 1500,
+   "maxPitch": 42,
+   "difficulty": "expert",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "acadia-national-park",
+   "old": 37,
+   "name": "Acadia National Park",
+   "kind": "bc",
+   "state": "ME",
+   "region": "Coastal Maine",
+   "point": {
+    "lat": 44.3386,
+    "lon": -68.2733,
+    "ft": 1530
+   },
+   "vertical": 1000,
+   "maxPitch": 22,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "camden-hills-state-park",
+   "old": 38,
+   "name": "Camden Hills State Park",
+   "kind": "bc",
+   "state": "ME",
+   "region": "Midcoast Maine",
+   "point": {
+    "lat": 44.2333,
+    "lon": -69.0667,
+    "ft": 1380
+   },
+   "vertical": 900,
+   "maxPitch": 20,
+   "difficulty": "easy",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "katahdin-and-baxter-state-park",
+   "old": 39,
+   "name": "Katahdin & Baxter State Park",
+   "kind": "bc",
+   "state": "ME",
+   "region": "Northern Maine",
+   "point": {
+    "lat": 45.9044,
+    "lon": -68.9214,
+    "ft": 5269
+   },
+   "vertical": 4200,
+   "maxPitch": 45,
+   "difficulty": "extreme",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "100-mile-wilderness",
+   "old": 40,
+   "name": "100 Mile Wilderness",
+   "kind": "bc",
+   "state": "ME",
+   "region": "Northern Maine",
+   "point": {
+    "lat": 45.5,
+    "lon": -69.25,
+    "ft": 2000
+   },
+   "vertical": 800,
+   "maxPitch": 15,
+   "difficulty": "easy",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "grand-canyon-of-maine",
+   "old": 41,
+   "name": "Grand Canyon of Maine",
+   "kind": "bc",
+   "state": "ME",
+   "region": "Northern Maine",
+   "point": {
+    "lat": 45.4833,
+    "lon": -69.45,
+    "ft": 1800
+   },
+   "vertical": 600,
+   "maxPitch": 18,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "maine-huts",
+   "old": 42,
+   "name": "Maine Huts",
+   "kind": "bc",
+   "state": "ME",
+   "region": "Western Maine",
+   "point": {
+    "lat": 45.0833,
+    "lon": -70.2167,
+    "ft": 2500
+   },
+   "vertical": 1000,
+   "maxPitch": 15,
+   "difficulty": "easy",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "sunday-river",
+   "old": 85,
+   "name": "Sunday River",
+   "kind": "resort",
+   "state": "ME",
+   "region": "Newry",
+   "point": {
+    "lat": 44.4683,
+    "lon": -70.8567,
+    "ft": 3140
+   },
+   "vertical": 2340,
+   "maxPitch": 38,
+   "difficulty": "expert",
+   "passes": [
+    "ikon"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "sugarloaf",
+   "old": 86,
+   "name": "Sugarloaf",
+   "kind": "resort",
+   "state": "ME",
+   "region": "Carrabassett Valley",
+   "point": {
+    "lat": 45.0317,
+    "lon": -70.3133,
+    "ft": 4237
+   },
+   "vertical": 2820,
+   "maxPitch": 42,
+   "difficulty": "expert",
+   "passes": [
+    "ikon"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "big-rock",
+   "old": 87,
+   "name": "Big Rock",
+   "kind": "resort",
+   "state": "ME",
+   "region": "Mars Hill",
+   "point": {
+    "lat": 46.522,
+    "lon": -67.8297,
+    "ft": 1610
+   },
+   "vertical": 980,
+   "maxPitch": 28,
+   "difficulty": "moderate",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "mt-abram",
+   "old": 88,
+   "name": "Mt. Abram",
+   "kind": "resort",
+   "state": "ME",
+   "region": "Greenwood",
+   "point": {
+    "lat": 44.38,
+    "lon": -70.72,
+    "ft": 2000
+   },
+   "vertical": 1150,
+   "maxPitch": 30,
+   "difficulty": "moderate",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "saddleback-mountain",
+   "old": 95,
+   "name": "Saddleback Mountain",
+   "kind": "resort",
+   "state": "ME",
+   "region": "Rangeley",
+   "point": {
+    "lat": 44.9417,
+    "lon": -70.5153,
+    "ft": 4120
+   },
+   "vertical": 2000,
+   "maxPitch": 38,
+   "difficulty": "expert",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "black-mountain-of-maine",
+   "old": 96,
+   "name": "Black Mountain of Maine",
+   "kind": "resort",
+   "state": "ME",
+   "region": "Rumford",
+   "point": {
+    "lat": 44.58,
+    "lon": -70.62,
+    "ft": 2214
+   },
+   "vertical": 1100,
+   "maxPitch": 30,
+   "difficulty": "moderate",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "camden-snow-bowl",
+   "old": 97,
+   "name": "Camden Snow Bowl",
+   "kind": "resort",
+   "state": "ME",
+   "region": "Camden",
+   "point": {
+    "lat": 44.1833,
+    "lon": -69.0833,
+    "ft": 1300
+   },
+   "vertical": 950,
+   "maxPitch": 30,
+   "difficulty": "moderate",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "jackrabbit-trail",
+   "old": 43,
+   "name": "Jackrabbit Trail",
+   "kind": "bc",
+   "state": "NY",
+   "region": "Adirondacks",
+   "point": {
+    "lat": 44.2833,
+    "lon": -74,
+    "ft": 2000
+   },
+   "vertical": 600,
+   "maxPitch": 12,
+   "difficulty": "easy",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "camp-peggy-o-brien-hut-tour",
+   "old": 44,
+   "name": "Camp Peggy O'Brien Hut Tour",
+   "kind": "bc",
+   "state": "NY",
+   "region": "Adirondacks",
+   "point": {
+    "lat": 44.1167,
+    "lon": -74.05,
+    "ft": 2800
+   },
+   "vertical": 1200,
+   "maxPitch": 18,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "wright-peak-ski-trail",
+   "old": 45,
+   "name": "Wright Peak Ski Trail",
+   "kind": "bc",
+   "state": "NY",
+   "region": "Adirondacks",
+   "point": {
+    "lat": 44.1517,
+    "lon": -73.9808,
+    "ft": 4580
+   },
+   "vertical": 3400,
+   "maxPitch": 38,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "avalanche-pass-and-lake-colden",
+   "old": 46,
+   "name": "Avalanche Pass & Lake Colden",
+   "kind": "bc",
+   "state": "NY",
+   "region": "Adirondacks",
+   "point": {
+    "lat": 44.1333,
+    "lon": -73.9667,
+    "ft": 2800
+   },
+   "vertical": 1200,
+   "maxPitch": 20,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "mt-marcy",
+   "old": 47,
+   "name": "Mt. Marcy",
+   "kind": "bc",
+   "state": "NY",
+   "region": "Adirondacks",
+   "point": {
+    "lat": 44.1128,
+    "lon": -73.9237,
+    "ft": 5344
+   },
+   "vertical": 3200,
+   "maxPitch": 35,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "hunter-mountain",
+   "old": 89,
+   "name": "Hunter Mountain",
+   "kind": "resort",
+   "state": "NY",
+   "region": "Hunter",
+   "point": {
+    "lat": 42.1779,
+    "lon": -74.2304,
+    "ft": 3200
+   },
+   "vertical": 1600,
+   "maxPitch": 38,
+   "difficulty": "difficult",
+   "passes": [
+    "epic"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "greek-peak",
+   "old": 90,
+   "name": "Greek Peak",
+   "kind": "resort",
+   "state": "NY",
+   "region": "Virgil",
+   "point": {
+    "lat": 42.51,
+    "lon": -76.14,
+    "ft": 2100
+   },
+   "vertical": 952,
+   "maxPitch": 30,
+   "difficulty": "moderate",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "titus-mountain",
+   "old": 91,
+   "name": "Titus Mountain",
+   "kind": "resort",
+   "state": "NY",
+   "region": "Malone",
+   "point": {
+    "lat": 44.76,
+    "lon": -74.23,
+    "ft": 2025
+   },
+   "vertical": 1200,
+   "maxPitch": 28,
+   "difficulty": "moderate",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "thunderbolt-ski-trail",
+   "old": 48,
+   "name": "Thunderbolt Ski Trail",
+   "kind": "bc",
+   "state": "MA",
+   "region": "Berkshires",
+   "point": {
+    "lat": 42.6375,
+    "lon": -73.1667,
+    "ft": 3491
+   },
+   "vertical": 2175,
+   "maxPitch": 40,
+   "difficulty": "extreme",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "jiminy-peak",
+   "old": 92,
+   "name": "Jiminy Peak",
+   "kind": "resort",
+   "state": "MA",
+   "region": "Hancock",
+   "point": {
+    "lat": 42.5442,
+    "lon": -73.2862,
+    "ft": 2380
+   },
+   "vertical": 1150,
+   "maxPitch": 30,
+   "difficulty": "moderate",
+   "passes": [
+    "ikon"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "bousquet-mountain",
+   "old": 93,
+   "name": "Bousquet Mountain",
+   "kind": "resort",
+   "state": "MA",
+   "region": "Pittsfield",
+   "point": {
+    "lat": 42.419,
+    "lon": -73.277,
+    "ft": 1875
+   },
+   "vertical": 750,
+   "maxPitch": 28,
+   "difficulty": "moderate",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "berkshire-east",
+   "old": 98,
+   "name": "Berkshire East",
+   "kind": "resort",
+   "state": "MA",
+   "region": "Charlemont",
+   "point": {
+    "lat": 42.6258,
+    "lon": -72.8806,
+    "ft": 1980
+   },
+   "vertical": 1180,
+   "maxPitch": 32,
+   "difficulty": "moderate",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "catamount",
+   "old": 99,
+   "name": "Catamount",
+   "kind": "resort",
+   "state": "MA",
+   "region": "South Egremont",
+   "point": {
+    "lat": 42.1692,
+    "lon": -73.4847,
+    "ft": 1000
+   },
+   "vertical": 1000,
+   "maxPitch": 30,
+   "difficulty": "moderate",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "ski-big-bear",
+   "old": 94,
+   "name": "Ski Big Bear",
+   "kind": "resort",
+   "state": "PA",
+   "region": "Lackawaxen",
+   "point": {
+    "lat": 41.4866,
+    "lon": -75.0592,
+    "ft": 2175
+   },
+   "vertical": 650,
+   "maxPitch": 25,
+   "difficulty": "moderate",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "the-pike-glades",
+   "old": 49,
+   "name": "The Pike Glades",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Pike",
+   "point": {
+    "lat": 44.05,
+    "lon": -71.95,
+    "ft": 2200
+   },
+   "vertical": 1500,
+   "maxPitch": 30,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "maple-villa-glade",
+   "old": 50,
+   "name": "Maple Villa Glade",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Intervale",
+   "point": {
+    "lat": 44.0833,
+    "lon": -71.1167,
+    "ft": 2200
+   },
+   "vertical": 1700,
+   "maxPitch": 32,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "west-side-glade",
+   "old": 51,
+   "name": "West Side Glade",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Bartlett",
+   "point": {
+    "lat": 44.0667,
+    "lon": -71.3,
+    "ft": 1600
+   },
+   "vertical": 600,
+   "maxPitch": 25,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "ski-tow-glade",
+   "old": 52,
+   "name": "Ski Tow Glade",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Lancaster",
+   "point": {
+    "lat": 44.4833,
+    "lon": -71.5667,
+    "ft": 2000
+   },
+   "vertical": 700,
+   "maxPitch": 25,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "prkr-mtn-glades",
+   "old": 53,
+   "name": "PRKR MTN Glades",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Littleton",
+   "point": {
+    "lat": 44.3,
+    "lon": -71.7667,
+    "ft": 1800
+   },
+   "vertical": 400,
+   "maxPitch": 22,
+   "difficulty": "easy",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "baldface",
+   "old": 54,
+   "name": "Baldface",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Chatham",
+   "point": {
+    "lat": 44.2333,
+    "lon": -71,
+    "ft": 3000
+   },
+   "vertical": 2500,
+   "maxPitch": 35,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "cooley-jericho-glade",
+   "old": 55,
+   "name": "Cooley-Jericho Glade",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Franconia",
+   "point": {
+    "lat": 44.2167,
+    "lon": -71.75,
+    "ft": 2600
+   },
+   "vertical": 800,
+   "maxPitch": 28,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "hypnosis-glade",
+   "old": 56,
+   "name": "Hypnosis Glade",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Madison",
+   "point": {
+    "lat": 43.9,
+    "lon": -71.1333,
+    "ft": 1400
+   },
+   "vertical": 400,
+   "maxPitch": 22,
+   "difficulty": "easy",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "bill-hill-glade",
+   "old": 57,
+   "name": "Bill Hill Glade",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Gorham",
+   "point": {
+    "lat": 44.3833,
+    "lon": -71.1833,
+    "ft": 1800
+   },
+   "vertical": 600,
+   "maxPitch": 25,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "page-hill",
+   "old": 58,
+   "name": "Page Hill",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Tamworth",
+   "point": {
+    "lat": 43.85,
+    "lon": -71.2667,
+    "ft": 1350
+   },
+   "vertical": 350,
+   "maxPitch": 20,
+   "difficulty": "easy",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "black-and-white-glade",
+   "old": 59,
+   "name": "Black & White Glade",
+   "kind": "bc",
+   "state": "ME",
+   "region": "Rumford",
+   "point": {
+    "lat": 44.55,
+    "lon": -70.55,
+    "ft": 2214
+   },
+   "vertical": 1400,
+   "maxPitch": 30,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "doublehead-ccc-trail",
+   "old": 60,
+   "name": "Doublehead CCC Trail",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Jackson",
+   "point": {
+    "lat": 44.1317,
+    "lon": -71.1103,
+    "ft": 3053
+   },
+   "vertical": 1573,
+   "maxPitch": 28,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "black-mountain-ccc-trail",
+   "old": 61,
+   "name": "Black Mountain CCC Trail",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Jackson",
+   "point": {
+    "lat": 44.0667,
+    "lon": -71.15,
+    "ft": 2747
+   },
+   "vertical": 1527,
+   "maxPitch": 28,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "john-sherburne-ski-trail",
+   "old": 62,
+   "name": "John Sherburne Ski Trail",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Pinkham Notch",
+   "point": {
+    "lat": 44.2572,
+    "lon": -71.2533,
+    "ft": 3950
+   },
+   "vertical": 1918,
+   "maxPitch": 32,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "gulf-of-slides-ski-trail",
+   "old": 63,
+   "name": "Gulf of Slides Ski Trail",
+   "kind": "bc",
+   "state": "NH",
+   "region": "Pinkham Notch",
+   "point": {
+    "lat": 44.2567,
+    "lon": -71.2553,
+    "ft": 3900
+   },
+   "vertical": 1868,
+   "maxPitch": 38,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "ne-bc"
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "id": "berthoud-pass-current-creek",
+   "old": 100,
+   "name": "Berthoud Pass - Current Creek",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Front Range",
+   "point": {
+    "lat": 39.7983,
+    "lon": -105.7775,
+    "ft": 12500
+   },
+   "vertical": 2000,
+   "maxPitch": 38,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "berthoud-pass-mine-chutes",
+   "old": 101,
+   "name": "Berthoud Pass - Mine Chutes",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Front Range",
+   "point": {
+    "lat": 39.795,
+    "lon": -105.774,
+    "ft": 12200
+   },
+   "vertical": 1700,
+   "maxPitch": 42,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "berthoud-pass-floral-park",
+   "old": 102,
+   "name": "Berthoud Pass - Floral Park",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Front Range",
+   "point": {
+    "lat": 39.805,
+    "lon": -105.771,
+    "ft": 12000
+   },
+   "vertical": 1500,
+   "maxPitch": 35,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "loveland-pass-east-side",
+   "old": 103,
+   "name": "Loveland Pass - East Side",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Front Range",
+   "point": {
+    "lat": 39.6636,
+    "lon": -105.8786,
+    "ft": 13000
+   },
+   "vertical": 2300,
+   "maxPitch": 40,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "loveland-pass-porcupine-gulch",
+   "old": 104,
+   "name": "Loveland Pass - Porcupine Gulch",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Front Range",
+   "point": {
+    "lat": 39.66,
+    "lon": -105.89,
+    "ft": 12900
+   },
+   "vertical": 2200,
+   "maxPitch": 38,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "grays-peak",
+   "old": 105,
+   "name": "Grays Peak",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Front Range",
+   "point": {
+    "lat": 39.6339,
+    "lon": -105.8177,
+    "ft": 14270
+   },
+   "vertical": 3600,
+   "maxPitch": 40,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "torreys-peak",
+   "old": 106,
+   "name": "Torreys Peak",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Front Range",
+   "point": {
+    "lat": 39.6436,
+    "lon": -105.8211,
+    "ft": 14267
+   },
+   "vertical": 3500,
+   "maxPitch": 42,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "james-peak",
+   "old": 107,
+   "name": "James Peak",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Front Range",
+   "point": {
+    "lat": 39.7944,
+    "lon": -105.6608,
+    "ft": 13294
+   },
+   "vertical": 3000,
+   "maxPitch": 38,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "mt-sniktau",
+   "old": 108,
+   "name": "Mt. Sniktau",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Front Range",
+   "point": {
+    "lat": 39.6611,
+    "lon": -105.8575,
+    "ft": 13234
+   },
+   "vertical": 1200,
+   "maxPitch": 35,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "jones-pass",
+   "old": 109,
+   "name": "Jones Pass",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Front Range",
+   "point": {
+    "lat": 39.76,
+    "lon": -105.74,
+    "ft": 12451
+   },
+   "vertical": 2000,
+   "maxPitch": 35,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "quandary-peak-east-bowl",
+   "old": 110,
+   "name": "Quandary Peak - East Bowl",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Tenmile Range",
+   "point": {
+    "lat": 39.3972,
+    "lon": -106.1064,
+    "ft": 14265
+   },
+   "vertical": 3400,
+   "maxPitch": 35,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "quandary-peak-cristo-couloir",
+   "old": 111,
+   "name": "Quandary Peak - Cristo Couloir",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Tenmile Range",
+   "point": {
+    "lat": 39.3972,
+    "lon": -106.1064,
+    "ft": 14265
+   },
+   "vertical": 3400,
+   "maxPitch": 45,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "peak-10-north-couloir",
+   "old": 112,
+   "name": "Peak 10 - North Couloir",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Tenmile Range",
+   "point": {
+    "lat": 39.5003,
+    "lon": -106.1625,
+    "ft": 13633
+   },
+   "vertical": 2800,
+   "maxPitch": 45,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "pacific-peak",
+   "old": 113,
+   "name": "Pacific Peak",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Tenmile Range",
+   "point": {
+    "lat": 39.4042,
+    "lon": -106.1536,
+    "ft": 13950
+   },
+   "vertical": 3100,
+   "maxPitch": 40,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "vail-pass-bowls",
+   "old": 114,
+   "name": "Vail Pass - Bowls",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Gore Range",
+   "point": {
+    "lat": 39.5317,
+    "lon": -106.2153,
+    "ft": 11500
+   },
+   "vertical": 1600,
+   "maxPitch": 30,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "mt-powell",
+   "old": 115,
+   "name": "Mt. Powell",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Gore Range",
+   "point": {
+    "lat": 39.76,
+    "lon": -106.3408,
+    "ft": 13534
+   },
+   "vertical": 4000,
+   "maxPitch": 42,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "red-peak",
+   "old": 116,
+   "name": "Red Peak",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Gore Range",
+   "point": {
+    "lat": 39.62,
+    "lon": -106.305,
+    "ft": 13189
+   },
+   "vertical": 3600,
+   "maxPitch": 44,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "rabbit-ears-pass",
+   "old": 117,
+   "name": "Rabbit Ears Pass",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Park Range",
+   "point": {
+    "lat": 40.38,
+    "lon": -106.605,
+    "ft": 10500
+   },
+   "vertical": 1200,
+   "maxPitch": 22,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "buffalo-pass",
+   "old": 118,
+   "name": "Buffalo Pass",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Park Range",
+   "point": {
+    "lat": 40.56,
+    "lon": -106.67,
+    "ft": 10800
+   },
+   "vertical": 1500,
+   "maxPitch": 25,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "mt-zirkel",
+   "old": 119,
+   "name": "Mt. Zirkel",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Park Range",
+   "point": {
+    "lat": 40.71,
+    "lon": -106.78,
+    "ft": 12180
+   },
+   "vertical": 3200,
+   "maxPitch": 38,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "mt-crested-butte-headwall",
+   "old": 120,
+   "name": "Mt. Crested Butte - Headwall",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Elk Mountains",
+   "point": {
+    "lat": 38.89,
+    "lon": -106.96,
+    "ft": 12162
+   },
+   "vertical": 2800,
+   "maxPitch": 48,
+   "difficulty": "extreme",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "gothic-mountain",
+   "old": 121,
+   "name": "Gothic Mountain",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Elk Mountains",
+   "point": {
+    "lat": 38.9567,
+    "lon": -107.0117,
+    "ft": 12625
+   },
+   "vertical": 3800,
+   "maxPitch": 45,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "mt-emmons-red-lady-bowl",
+   "old": 122,
+   "name": "Mt. Emmons - Red Lady Bowl",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Elk Mountains",
+   "point": {
+    "lat": 38.875,
+    "lon": -107.05,
+    "ft": 12392
+   },
+   "vertical": 3100,
+   "maxPitch": 38,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "snodgrass-mountain",
+   "old": 123,
+   "name": "Snodgrass Mountain",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Elk Mountains",
+   "point": {
+    "lat": 38.91,
+    "lon": -107,
+    "ft": 10990
+   },
+   "vertical": 1900,
+   "maxPitch": 25,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "purple-peak",
+   "old": 124,
+   "name": "Purple Peak",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Elk Mountains",
+   "point": {
+    "lat": 38.98,
+    "lon": -107.07,
+    "ft": 12958
+   },
+   "vertical": 3200,
+   "maxPitch": 48,
+   "difficulty": "extreme",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "scarp-s-ridge",
+   "old": 125,
+   "name": "Scarp's Ridge",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Elk Mountains",
+   "point": {
+    "lat": 38.88,
+    "lon": -107.03,
+    "ft": 12000
+   },
+   "vertical": 2000,
+   "maxPitch": 35,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "castle-peak",
+   "old": 126,
+   "name": "Castle Peak",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Elk Mountains",
+   "point": {
+    "lat": 39.0097,
+    "lon": -106.8614,
+    "ft": 14265
+   },
+   "vertical": 4100,
+   "maxPitch": 45,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "cathedral-peak",
+   "old": 127,
+   "name": "Cathedral Peak",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Elk Mountains",
+   "point": {
+    "lat": 39.0186,
+    "lon": -107.0042,
+    "ft": 13943
+   },
+   "vertical": 4400,
+   "maxPitch": 47,
+   "difficulty": "extreme",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "capitol-peak",
+   "old": 128,
+   "name": "Capitol Peak",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Elk Mountains",
+   "point": {
+    "lat": 39.1503,
+    "lon": -107.0833,
+    "ft": 14130
+   },
+   "vertical": 5300,
+   "maxPitch": 50,
+   "difficulty": "extreme",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "pyramid-peak",
+   "old": 129,
+   "name": "Pyramid Peak",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Elk Mountains",
+   "point": {
+    "lat": 39.0714,
+    "lon": -106.9503,
+    "ft": 14018
+   },
+   "vertical": 4500,
+   "maxPitch": 50,
+   "difficulty": "extreme",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "independence-pass",
+   "old": 130,
+   "name": "Independence Pass",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Sawatch Range",
+   "point": {
+    "lat": 39.1075,
+    "lon": -106.5642,
+    "ft": 12095
+   },
+   "vertical": 1500,
+   "maxPitch": 30,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "mt-elbert-east-face",
+   "old": 131,
+   "name": "Mt. Elbert - East Face",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Sawatch Range",
+   "point": {
+    "lat": 39.1178,
+    "lon": -106.4453,
+    "ft": 14433
+   },
+   "vertical": 4400,
+   "maxPitch": 35,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "mt-massive",
+   "old": 132,
+   "name": "Mt. Massive",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Sawatch Range",
+   "point": {
+    "lat": 39.1875,
+    "lon": -106.4756,
+    "ft": 14421
+   },
+   "vertical": 4200,
+   "maxPitch": 38,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "huron-peak",
+   "old": 133,
+   "name": "Huron Peak",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Sawatch Range",
+   "point": {
+    "lat": 38.9453,
+    "lon": -106.4375,
+    "ft": 14003
+   },
+   "vertical": 3600,
+   "maxPitch": 40,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "la-plata-peak",
+   "old": 134,
+   "name": "La Plata Peak",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Sawatch Range",
+   "point": {
+    "lat": 39.0294,
+    "lon": -106.4731,
+    "ft": 14336
+   },
+   "vertical": 4500,
+   "maxPitch": 42,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "blanca-peak",
+   "old": 135,
+   "name": "Blanca Peak",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Sangre de Cristos",
+   "point": {
+    "lat": 37.5775,
+    "lon": -105.4856,
+    "ft": 14345
+   },
+   "vertical": 5500,
+   "maxPitch": 45,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "crestone-needle",
+   "old": 136,
+   "name": "Crestone Needle",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Sangre de Cristos",
+   "point": {
+    "lat": 37.9647,
+    "lon": -105.5767,
+    "ft": 14197
+   },
+   "vertical": 4400,
+   "maxPitch": 50,
+   "difficulty": "extreme",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "kit-carson-peak",
+   "old": 137,
+   "name": "Kit Carson Peak",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Sangre de Cristos",
+   "point": {
+    "lat": 37.9797,
+    "lon": -105.6025,
+    "ft": 14165
+   },
+   "vertical": 4300,
+   "maxPitch": 48,
+   "difficulty": "extreme",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "red-mountain-pass",
+   "old": 138,
+   "name": "Red Mountain Pass",
+   "kind": "bc",
+   "state": "CO",
+   "region": "San Juans",
+   "point": {
+    "lat": 37.8975,
+    "lon": -107.7136,
+    "ft": 11018
+   },
+   "vertical": 2500,
+   "maxPitch": 38,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "ophir-pass",
+   "old": 139,
+   "name": "Ophir Pass",
+   "kind": "bc",
+   "state": "CO",
+   "region": "San Juans",
+   "point": {
+    "lat": 37.85,
+    "lon": -107.78,
+    "ft": 11789
+   },
+   "vertical": 2200,
+   "maxPitch": 35,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "mt-sneffels",
+   "old": 140,
+   "name": "Mt. Sneffels",
+   "kind": "bc",
+   "state": "CO",
+   "region": "San Juans",
+   "point": {
+    "lat": 38.0036,
+    "lon": -107.7925,
+    "ft": 14150
+   },
+   "vertical": 4300,
+   "maxPitch": 48,
+   "difficulty": "extreme",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "handies-peak",
+   "old": 141,
+   "name": "Handies Peak",
+   "kind": "bc",
+   "state": "CO",
+   "region": "San Juans",
+   "point": {
+    "lat": 37.9131,
+    "lon": -107.5044,
+    "ft": 14048
+   },
+   "vertical": 3200,
+   "maxPitch": 35,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "sunshine-peak",
+   "old": 142,
+   "name": "Sunshine Peak",
+   "kind": "bc",
+   "state": "CO",
+   "region": "San Juans",
+   "point": {
+    "lat": 37.9228,
+    "lon": -107.4258,
+    "ft": 14001
+   },
+   "vertical": 3000,
+   "maxPitch": 38,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "san-luis-peak",
+   "old": 143,
+   "name": "San Luis Peak",
+   "kind": "bc",
+   "state": "CO",
+   "region": "San Juans",
+   "point": {
+    "lat": 37.9869,
+    "lon": -106.9311,
+    "ft": 14014
+   },
+   "vertical": 3200,
+   "maxPitch": 30,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "sultan-mountain",
+   "old": 144,
+   "name": "Sultan Mountain",
+   "kind": "bc",
+   "state": "CO",
+   "region": "San Juans",
+   "point": {
+    "lat": 37.7725,
+    "lon": -107.6808,
+    "ft": 13368
+   },
+   "vertical": 3900,
+   "maxPitch": 42,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "lizard-head-pass",
+   "old": 145,
+   "name": "Lizard Head Pass",
+   "kind": "bc",
+   "state": "CO",
+   "region": "San Juans",
+   "point": {
+    "lat": 37.8044,
+    "lon": -107.915,
+    "ft": 10222
+   },
+   "vertical": 1800,
+   "maxPitch": 30,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "flat-tops-trappers-lake",
+   "old": 146,
+   "name": "Flat Tops - Trappers Lake",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Flat Tops",
+   "point": {
+    "lat": 39.995,
+    "lon": -107.235,
+    "ft": 11500
+   },
+   "vertical": 1500,
+   "maxPitch": 25,
+   "difficulty": "moderate",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "grand-mesa",
+   "old": 147,
+   "name": "Grand Mesa",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Grand Mesa",
+   "point": {
+    "lat": 39.05,
+    "lon": -108.06,
+    "ft": 10800
+   },
+   "vertical": 1200,
+   "maxPitch": 22,
+   "difficulty": "easy",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "cameron-pass-diamond-peaks",
+   "old": 148,
+   "name": "Cameron Pass - Diamond Peaks",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Park Range",
+   "point": {
+    "lat": 40.52,
+    "lon": -105.89,
+    "ft": 11852
+   },
+   "vertical": 1900,
+   "maxPitch": 35,
+   "difficulty": "difficult",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "cameron-pass-nokhu-crags",
+   "old": 149,
+   "name": "Cameron Pass - Nokhu Crags",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Park Range",
+   "point": {
+    "lat": 40.525,
+    "lon": -105.905,
+    "ft": 12485
+   },
+   "vertical": 2500,
+   "maxPitch": 48,
+   "difficulty": "extreme",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "clark-peak",
+   "old": 150,
+   "name": "Clark Peak",
+   "kind": "bc",
+   "state": "CO",
+   "region": "Park Range",
+   "point": {
+    "lat": 40.55,
+    "lon": -105.87,
+    "ft": 12951
+   },
+   "vertical": 2900,
+   "maxPitch": 40,
+   "difficulty": "expert",
+   "passes": [],
+   "book": [
+    "co-bc"
+   ],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "aspen-mountain",
+   "old": 200,
+   "name": "Aspen Mountain",
+   "kind": "resort",
+   "state": "CO",
+   "region": "Elk Mountains",
+   "point": {
+    "lat": 39.1869,
+    "lon": -106.8186,
+    "ft": 11212
+   },
+   "vertical": 3267,
+   "maxPitch": 42,
+   "difficulty": "expert",
+   "passes": [
+    "ikon"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "aspen-highlands",
+   "old": 201,
+   "name": "Aspen Highlands",
+   "kind": "resort",
+   "state": "CO",
+   "region": "Elk Mountains",
+   "point": {
+    "lat": 39.1822,
+    "lon": -106.8556,
+    "ft": 11675
+   },
+   "vertical": 3635,
+   "maxPitch": 48,
+   "difficulty": "expert",
+   "passes": [
+    "ikon"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "buttermilk",
+   "old": 202,
+   "name": "Buttermilk",
+   "kind": "resort",
+   "state": "CO",
+   "region": "Elk Mountains",
+   "point": {
+    "lat": 39.2069,
+    "lon": -106.8617,
+    "ft": 9900
+   },
+   "vertical": 2030,
+   "maxPitch": 28,
+   "difficulty": "moderate",
+   "passes": [
+    "ikon"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "snowmass",
+   "old": 203,
+   "name": "Snowmass",
+   "kind": "resort",
+   "state": "CO",
+   "region": "Elk Mountains",
+   "point": {
+    "lat": 39.2083,
+    "lon": -106.95,
+    "ft": 12510
+   },
+   "vertical": 4406,
+   "maxPitch": 40,
+   "difficulty": "expert",
+   "passes": [
+    "ikon"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "steamboat",
+   "old": 204,
+   "name": "Steamboat",
+   "kind": "resort",
+   "state": "CO",
+   "region": "Park Range",
+   "point": {
+    "lat": 40.4572,
+    "lon": -106.8045,
+    "ft": 10568
+   },
+   "vertical": 3668,
+   "maxPitch": 38,
+   "difficulty": "difficult",
+   "passes": [
+    "ikon"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "winter-park",
+   "old": 205,
+   "name": "Winter Park",
+   "kind": "resort",
+   "state": "CO",
+   "region": "Front Range",
+   "point": {
+    "lat": 39.8868,
+    "lon": -105.7625,
+    "ft": 12060
+   },
+   "vertical": 3060,
+   "maxPitch": 40,
+   "difficulty": "expert",
+   "passes": [
+    "ikon"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "copper-mountain",
+   "old": 206,
+   "name": "Copper Mountain",
+   "kind": "resort",
+   "state": "CO",
+   "region": "Tenmile Range",
+   "point": {
+    "lat": 39.5022,
+    "lon": -106.1497,
+    "ft": 12313
+   },
+   "vertical": 2601,
+   "maxPitch": 38,
+   "difficulty": "difficult",
+   "passes": [
+    "ikon"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "arapahoe-basin",
+   "old": 207,
+   "name": "Arapahoe Basin",
+   "kind": "resort",
+   "state": "CO",
+   "region": "Front Range",
+   "point": {
+    "lat": 39.6426,
+    "lon": -105.8719,
+    "ft": 13050
+   },
+   "vertical": 2530,
+   "maxPitch": 45,
+   "difficulty": "expert",
+   "passes": [
+    "ikon"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "eldora-mountain",
+   "old": 208,
+   "name": "Eldora Mountain",
+   "kind": "resort",
+   "state": "CO",
+   "region": "Front Range",
+   "point": {
+    "lat": 39.9372,
+    "lon": -105.5828,
+    "ft": 10800
+   },
+   "vertical": 1600,
+   "maxPitch": 32,
+   "difficulty": "moderate",
+   "passes": [
+    "ikon"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "vail",
+   "old": 210,
+   "name": "Vail",
+   "kind": "resort",
+   "state": "CO",
+   "region": "Gore Range",
+   "point": {
+    "lat": 39.6403,
+    "lon": -106.3742,
+    "ft": 11570
+   },
+   "vertical": 3450,
+   "maxPitch": 40,
+   "difficulty": "expert",
+   "passes": [
+    "epic"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "beaver-creek",
+   "old": 211,
+   "name": "Beaver Creek",
+   "kind": "resort",
+   "state": "CO",
+   "region": "Gore Range",
+   "point": {
+    "lat": 39.6042,
+    "lon": -106.5164,
+    "ft": 11440
+   },
+   "vertical": 4040,
+   "maxPitch": 40,
+   "difficulty": "expert",
+   "passes": [
+    "epic"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "breckenridge",
+   "old": 212,
+   "name": "Breckenridge",
+   "kind": "resort",
+   "state": "CO",
+   "region": "Tenmile Range",
+   "point": {
+    "lat": 39.4808,
+    "lon": -106.0676,
+    "ft": 12998
+   },
+   "vertical": 3398,
+   "maxPitch": 40,
+   "difficulty": "expert",
+   "passes": [
+    "epic"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "keystone",
+   "old": 213,
+   "name": "Keystone",
+   "kind": "resort",
+   "state": "CO",
+   "region": "Front Range",
+   "point": {
+    "lat": 39.6069,
+    "lon": -105.9428,
+    "ft": 12408
+   },
+   "vertical": 3128,
+   "maxPitch": 38,
+   "difficulty": "difficult",
+   "passes": [
+    "epic"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "crested-butte-resort",
+   "old": 214,
+   "name": "Crested Butte Resort",
+   "kind": "resort",
+   "state": "CO",
+   "region": "Elk Mountains",
+   "point": {
+    "lat": 38.8986,
+    "lon": -106.965,
+    "ft": 12162
+   },
+   "vertical": 3062,
+   "maxPitch": 42,
+   "difficulty": "expert",
+   "passes": [
+    "epic"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "telluride",
+   "old": 215,
+   "name": "Telluride",
+   "kind": "resort",
+   "state": "CO",
+   "region": "San Juans",
+   "point": {
+    "lat": 37.9375,
+    "lon": -107.8123,
+    "ft": 13150
+   },
+   "vertical": 4425,
+   "maxPitch": 45,
+   "difficulty": "expert",
+   "passes": [
+    "epic"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "loveland-ski-area",
+   "old": 220,
+   "name": "Loveland Ski Area",
+   "kind": "resort",
+   "state": "CO",
+   "region": "Front Range",
+   "point": {
+    "lat": 39.68,
+    "lon": -105.8978,
+    "ft": 13010
+   },
+   "vertical": 2210,
+   "maxPitch": 38,
+   "difficulty": "difficult",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "powderhorn",
+   "old": 221,
+   "name": "Powderhorn",
+   "kind": "resort",
+   "state": "CO",
+   "region": "Grand Mesa",
+   "point": {
+    "lat": 39.0681,
+    "lon": -108.1508,
+    "ft": 9850
+   },
+   "vertical": 1650,
+   "maxPitch": 30,
+   "difficulty": "moderate",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "sunlight-mountain",
+   "old": 222,
+   "name": "Sunlight Mountain",
+   "kind": "resort",
+   "state": "CO",
+   "region": "Elk Mountains",
+   "point": {
+    "lat": 39.3992,
+    "lon": -107.3342,
+    "ft": 9895
+   },
+   "vertical": 2010,
+   "maxPitch": 35,
+   "difficulty": "difficult",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "granby-ranch",
+   "old": 223,
+   "name": "Granby Ranch",
+   "kind": "resort",
+   "state": "CO",
+   "region": "Front Range",
+   "point": {
+    "lat": 40.0289,
+    "lon": -105.9347,
+    "ft": 9202
+   },
+   "vertical": 1000,
+   "maxPitch": 22,
+   "difficulty": "easy",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "echo-mountain",
+   "old": 224,
+   "name": "Echo Mountain",
+   "kind": "resort",
+   "state": "CO",
+   "region": "Front Range",
+   "point": {
+    "lat": 39.685,
+    "lon": -105.5283,
+    "ft": 10650
+   },
+   "vertical": 600,
+   "maxPitch": 25,
+   "difficulty": "easy",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "howelsen-hill",
+   "old": 225,
+   "name": "Howelsen Hill",
+   "kind": "resort",
+   "state": "CO",
+   "region": "Park Range",
+   "point": {
+    "lat": 40.4847,
+    "lon": -106.8372,
+    "ft": 7136
+   },
+   "vertical": 440,
+   "maxPitch": 30,
+   "difficulty": "moderate",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "cuchara-mountain",
+   "old": 226,
+   "name": "Cuchara Mountain",
+   "kind": "resort",
+   "state": "CO",
+   "region": "Sangre de Cristos",
+   "point": {
+    "lat": 37.335,
+    "lon": -105.105,
+    "ft": 10810
+   },
+   "vertical": 1562,
+   "maxPitch": 30,
+   "difficulty": "moderate",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "deer-valley",
+   "old": 300,
+   "name": "Deer Valley",
+   "kind": "resort",
+   "state": "UT",
+   "region": "Wasatch Range",
+   "point": {
+    "lat": 40.6374,
+    "lon": -111.4783,
+    "ft": 9570
+   },
+   "vertical": 3000,
+   "maxPitch": 35,
+   "difficulty": "difficult",
+   "passes": [
+    "ikon"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "alta",
+   "old": 301,
+   "name": "Alta",
+   "kind": "resort",
+   "state": "UT",
+   "region": "Wasatch Range",
+   "point": {
+    "lat": 40.5884,
+    "lon": -111.6386,
+    "ft": 9895
+   },
+   "vertical": 2020,
+   "maxPitch": 40,
+   "difficulty": "expert",
+   "passes": [
+    "ikon"
+   ],
+   "book": [],
+   "tz": "America/Denver",
+   "base_ft": 8530,
+   "peak_ft": 11068,
+   "snotel": {
+    "triplet": "1308:UT:SNTL",
+    "name": "Atwater",
+    "ft": 8750,
+    "lat": 40.5912,
+    "lon": -111.6377,
+    "km": 0.3
+   },
+   "nws": "SLC/108,167",
+   "opening": "2026-11-20",
+   "site": "https://www.alta.com",
+   "instagram": "https://www.instagram.com/udotcottonwoods/",
+   "trailMap": {
+    "img": "https://res.cloudinary.com/altaskiarea/image/upload/f_auto,q_11/v1793054037/resources/Maps/AltaSkiArea_TrailMap_2026-27.jpg",
+    "pdf": "https://res.cloudinary.com/altaskiarea/image/upload/v1793054038/resources/Maps/26_27_Alta_Trailmap_WEB.pdf",
+    "w": 2100,
+    "h": 1291
+   },
+   "video": {
+    "channel": "UCb8JPkld8YoOd2n6qAZ2aoQ",
+    "name": "Chris Tomer",
+    "url": "https://www.youtube.com/@TheChristomer"
+   },
+   "cams": {
+    "page": "https://www.alta.com/weather",
+    "youtube": [],
+    "images": [
+     {
+      "name": "Snow Stake",
+      "src": "https://alta-webcams.sfo3.cdn.digitaloceanspaces.com/Collins_Snow_Stake.jpg"
+     },
+     {
+      "name": "Mount Baldy",
+      "src": "https://app.prismcam.com/public/helpers/realtime_preview.php?c=88&s=720"
+     },
+     {
+      "name": "Mount Superior",
+      "src": "https://alta-webcams.sfo3.cdn.digitaloceanspaces.com/Superior.jpg"
+     },
+     {
+      "name": "High Rustler",
+      "src": "https://alta-webcams.sfo3.cdn.digitaloceanspaces.com/Highrustler.jpg"
+     },
+     {
+      "name": "Sugarloaf Peak",
+      "src": "https://alta-webcams.sfo3.cdn.digitaloceanspaces.com/sugar_peak.jpg"
+     },
+     {
+      "name": "East Greeley",
+      "src": "https://alta-webcams.sfo3.cdn.digitaloceanspaces.com/Greeley.jpg"
+     },
+     {
+      "name": "Albion Basin",
+      "src": "https://app.prismcam.com/public/helpers/realtime_preview.php?c=65&s=720"
+     },
+     {
+      "name": "Salt Lake Valley",
+      "src": "https://alta-webcams.sfo3.cdn.digitaloceanspaces.com/collins_dtc.jpg"
+     }
+    ]
+   },
+   "calib": true
+  },
+  {
+   "id": "snowbird",
+   "old": 302,
+   "name": "Snowbird",
+   "kind": "resort",
+   "state": "UT",
+   "region": "Wasatch Range",
+   "point": {
+    "lat": 40.5666,
+    "lon": -111.6561,
+    "ft": 9380
+   },
+   "vertical": 3240,
+   "maxPitch": 42,
+   "difficulty": "expert",
+   "passes": [
+    "ikon"
+   ],
+   "book": [],
+   "tz": "America/Denver",
+   "base_ft": 7760,
+   "peak_ft": 11000,
+   "snotel": {
+    "triplet": "766:UT:SNTL",
+    "name": "Snowbird",
+    "ft": 9170,
+    "lat": 40.5691,
+    "lon": -111.6585,
+    "km": 0.3
+   },
+   "nws": "SLC/107,166",
+   "opening": "2026-11-27",
+   "site": "https://www.snowbird.com",
+   "cams": {
+    "page": "https://www.snowbird.com/the-mountain/webcams/",
+    "youtube": [],
+    "images": [
+     {
+      "name": "Snow Stake",
+      "src": "https://img.hdrelay.com/frames/8611e276-7ee5-42c0-b8cd-d9e1890e1cd4/default/last.jpg"
+     },
+     {
+      "name": "Peruvian Gulch",
+      "src": "https://img.hdrelay.com/frames/544432bd-3910-4888-aa9f-14b6f51a7eb5/default/last.jpg"
+     },
+     {
+      "name": "Mineral Basin",
+      "src": "https://img.hdrelay.com/frames/5780754f-8da1-4223-ab8a-6755d84cbc10/default/last.jpg"
+     },
+     {
+      "name": "Little Cloud",
+      "src": "https://img.hdrelay.com/frames/db2a69c5-66e9-4c48-a713-919eaf191fc1/default/last.jpg"
+     },
+     {
+      "name": "Tram Bullpen",
+      "src": "https://img.hdrelay.com/frames/61b2490be101c00b9c48374f/default/last.jpg"
+     }
+    ]
+   },
+   "calib": true
+  },
+  {
+   "id": "brighton",
+   "old": 303,
+   "name": "Brighton",
+   "kind": "resort",
+   "state": "UT",
+   "region": "Wasatch Range",
+   "point": {
+    "lat": 40.5883,
+    "lon": -111.5737,
+    "ft": 9628
+   },
+   "vertical": 1875,
+   "maxPitch": 38,
+   "difficulty": "difficult",
+   "passes": [
+    "ikon"
+   ],
+   "book": [],
+   "tz": "America/Denver",
+   "base_ft": 8755,
+   "peak_ft": 10500,
+   "snotel": {
+    "triplet": "366:UT:SNTL",
+    "name": "Brighton",
+    "ft": 8790,
+    "lat": 40.5994,
+    "lon": -111.5817,
+    "km": 1.4
+   },
+   "nws": "SLC/110,166",
+   "opening": null,
+   "site": "https://www.brightonresort.com",
+   "cams": {
+    "page": "https://www.brightonresort.com/conditions",
+    "youtube": [
+     {
+      "id": "Zv8HYwaXjBg",
+      "name": "Top of Crest"
+     },
+     {
+      "id": "uZ24vqOWEkQ",
+      "name": "Molly Greens view"
+     },
+     {
+      "id": "N-d3MuOagLg",
+      "name": "Milly Express"
+     },
+     {
+      "id": "vMwQRjlfqtA",
+      "name": "Explorer lift"
+     },
+     {
+      "id": "4a-3iEM7bHk",
+      "name": "Parking lot"
+     }
+    ]
+   },
+   "calib": true
+  },
+  {
+   "id": "solitude",
+   "old": 304,
+   "name": "Solitude",
+   "kind": "resort",
+   "state": "UT",
+   "region": "Wasatch Range",
+   "point": {
+    "lat": 40.6119,
+    "lon": -111.6041,
+    "ft": 9241
+   },
+   "vertical": 2047,
+   "maxPitch": 38,
+   "difficulty": "difficult",
+   "passes": [
+    "ikon"
+   ],
+   "book": [],
+   "tz": "America/Denver",
+   "base_ft": 7994,
+   "peak_ft": 10488,
+   "snotel": {
+    "triplet": "366:UT:SNTL",
+    "name": "Brighton",
+    "ft": 8790,
+    "lat": 40.5994,
+    "lon": -111.5817,
+    "km": 2.4
+   },
+   "nws": "SLC/109,167",
+   "opening": "2026-11-20",
+   "site": "https://www.solitudemountain.com",
+   "cams": {
+    "page": "https://www.solitudemountain.com/mountain-and-village/webcams",
+    "youtube": [
+     {
+      "id": "lkEM6EC8NVA",
+      "name": "Snow stake"
+     },
+     {
+      "id": "ta-4QZbfMXc",
+      "name": "Honeycomb Canyon"
+     },
+     {
+      "id": "Lnznapxh2xM",
+      "name": "Sunshine Bowl"
+     },
+     {
+      "id": "xNER0JHrqLg",
+      "name": "Powderhorn"
+     },
+     {
+      "id": "rUXoOLxKKX4",
+      "name": "Summit Express lift line"
+     },
+     {
+      "id": "gfHReYIuydU",
+      "name": "Moonbeam parking lot"
+     }
+    ]
+   },
+   "calib": true
+  },
+  {
+   "id": "park-city-mountain",
+   "old": 310,
+   "name": "Park City Mountain",
+   "kind": "resort",
+   "state": "UT",
+   "region": "Wasatch Range",
+   "point": {
+    "lat": 40.6514,
+    "lon": -111.508,
+    "ft": 10026
+   },
+   "vertical": 3226,
+   "maxPitch": 38,
+   "difficulty": "difficult",
+   "passes": [
+    "epic"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "snowbasin",
+   "old": 320,
+   "name": "Snowbasin",
+   "kind": "resort",
+   "state": "UT",
+   "region": "Wasatch Range",
+   "point": {
+    "lat": 41.2169,
+    "lon": -111.8569,
+    "ft": 9350
+   },
+   "vertical": 2959,
+   "maxPitch": 35,
+   "difficulty": "difficult",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "powder-mountain",
+   "old": 321,
+   "name": "Powder Mountain",
+   "kind": "resort",
+   "state": "UT",
+   "region": "Wasatch Range",
+   "point": {
+    "lat": 41.3789,
+    "lon": -111.7811,
+    "ft": 9422
+   },
+   "vertical": 2205,
+   "maxPitch": 38,
+   "difficulty": "difficult",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "sundance",
+   "old": 322,
+   "name": "Sundance",
+   "kind": "resort",
+   "state": "UT",
+   "region": "Wasatch Range",
+   "point": {
+    "lat": 40.3933,
+    "lon": -111.5883,
+    "ft": 8250
+   },
+   "vertical": 2150,
+   "maxPitch": 32,
+   "difficulty": "moderate",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "beaver-mountain",
+   "old": 323,
+   "name": "Beaver Mountain",
+   "kind": "resort",
+   "state": "UT",
+   "region": "Bear River Range",
+   "point": {
+    "lat": 41.9681,
+    "lon": -111.5431,
+    "ft": 8860
+   },
+   "vertical": 1600,
+   "maxPitch": 30,
+   "difficulty": "moderate",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "brian-head",
+   "old": 324,
+   "name": "Brian Head",
+   "kind": "resort",
+   "state": "UT",
+   "region": "Markagunt Plateau",
+   "point": {
+    "lat": 37.6936,
+    "lon": -112.85,
+    "ft": 11307
+   },
+   "vertical": 1707,
+   "maxPitch": 30,
+   "difficulty": "moderate",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "eagle-point",
+   "old": 325,
+   "name": "Eagle Point",
+   "kind": "resort",
+   "state": "UT",
+   "region": "Tushar Mountains",
+   "point": {
+    "lat": 38.32,
+    "lon": -112.3839,
+    "ft": 10920
+   },
+   "vertical": 1500,
+   "maxPitch": 35,
+   "difficulty": "difficult",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "nordic-valley",
+   "old": 326,
+   "name": "Nordic Valley",
+   "kind": "resort",
+   "state": "UT",
+   "region": "Wasatch Range",
+   "point": {
+    "lat": 41.31,
+    "lon": -111.865,
+    "ft": 6400
+   },
+   "vertical": 1000,
+   "maxPitch": 25,
+   "difficulty": "easy",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  },
+  {
+   "id": "cherry-peak",
+   "old": 327,
+   "name": "Cherry Peak",
+   "kind": "resort",
+   "state": "UT",
+   "region": "Bear River Range",
+   "point": {
+    "lat": 41.9267,
+    "lon": -111.75,
+    "ft": 6600
+   },
+   "vertical": 1265,
+   "maxPitch": 28,
+   "difficulty": "moderate",
+   "passes": [
+    "indy"
+   ],
+   "book": [],
+   "tz": "America/Denver"
+  }
+ ]
+}

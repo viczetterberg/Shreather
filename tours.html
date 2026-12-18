@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Tours · Shreather</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-152.png">
+  <link rel="manifest" href="manifest.json">
+  <style>@view-transition{navigation:auto}</style>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="resorts.css">
+  <link rel="stylesheet" href="shreather.css">
+</head>
+<body class="page rs" data-sec="tours" data-kind="bc">
+  <header class="topbar">
+    <a href="./" class="icon-btn" data-up aria-label="Home"><i data-icon="back"></i></a>
+    <div class="topbar-title"><div><h1 class="vt-title">Tours</h1><p class="sub" id="status"></p></div></div>
+    <div class="topbar-actions">
+      <button class="icon-btn" data-theme-toggle aria-label="Light mode"></button>
+      <button class="icon-btn" id="refresh" aria-label="Refresh forecasts"><i data-icon="refresh"></i></button>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="list-tools">
+      <input type="search" id="search" class="search" placeholder="Search tours" autocomplete="off">
+      <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+    </div>
+    <div id="list" class="rlist"></div>
+    <footer class="foot"><div id="legend"></div></footer>
+  </main>
+
+  <script src="snow.js"></script>
+  <script src="forecast-data.js"></script>
+  <script src="snowbars.js"></script>
+  <script src="spots.js"></script>
+  <script src="list.js"></script>
+</body>
+</html>

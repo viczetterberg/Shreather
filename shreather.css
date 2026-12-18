@@ -1,0 +1,130 @@
+/* Shreather's look over the Wasatch BC Atlas design system (app.css): Shreather's near-black and warm
+   light palettes, its muted accents, DM Sans for text and JetBrains Mono for numbers, small radii and
+   flat bars (no glow). Loaded after every page's own CSS. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+:root {
+  --bg: #0f1117;
+  --surface: #13151c;
+  --surface-2: #161820;
+  --surface-3: #1d2029;
+  --surface-4: #262a35;
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --text: #e8eaed;
+  --muted: #8b919e;
+  --faint: #5d6472;
+  --accent: #4a90d9;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(74, 144, 217, 0.14);
+  --warn: #c4983e;
+  --danger: #c06068;
+  --ok: #5a9a6e;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --card-shine: none;
+  --glass: rgba(15, 17, 23, 0.82);
+  --glass-line: rgba(255, 255, 255, 0.08);
+  --scrim: rgba(8, 9, 14, 0.7);
+  --panel: rgba(15, 17, 23, 0.94);
+  --c-snow: #4a90d9; --c-mix: #9080c8; --c-rain: #5ebda6; --c-pow: #c4983e; --c-none: #2a2e38;
+  --s1: #4a90d9; --s2: #9080c8; --s3: #5ebda6; --s4: #c4983e;
+  --r-sm: 6px; --r-md: 10px; --r-lg: 14px;
+  --mono: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+  --font-display: 'DM Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+:root[data-theme="glare"] {
+  --bg: #f4f3f0;
+  --surface: #ecebe7;
+  --surface-2: #ffffff;
+  --surface-3: #e6e4df;
+  --surface-4: #d9d7d1;
+  --line: rgba(0, 0, 0, 0.09);
+  --line-strong: rgba(0, 0, 0, 0.22);
+  --text: #1a1d26;
+  --muted: #5c6170;
+  --faint: #7c8290;
+  --accent: #3574b8;
+  --accent-soft: rgba(53, 116, 184, 0.12);
+  --warn: #a07828;
+  --danger: #a84850;
+  --ok: #3e7a50;
+  --panel: rgba(255, 255, 255, 0.97);
+  --glass: rgba(255, 255, 255, 0.92);
+  --c-snow: #3574b8; --c-mix: #7060a8; --c-rain: #2e9e80; --c-pow: #a07828;
+}
+
+/* numbers in the mono face, like Shreather's stats */
+.tl-tot, .stat b, .avy-stat b, .tour-stats b, .sp-stats b, .pill, .rc-name p, .hourly td, .periods td, .tc-stats b {
+  font-family: var(--mono); letter-spacing: -0.02em;
+}
+.tl-tot { font-size: 20px; font-weight: 700; color: var(--text); text-shadow: none; }
+.tl-tot.c-pow { color: var(--c-pow); text-shadow: none; }
+
+/* flat bars in Shreather's colours */
+.tl-bar i.t-snow, .tl-bar i.t-none { background: var(--c-snow); box-shadow: none; }
+.tl-bar i.t-mix { background: var(--c-mix); box-shadow: none; }
+.tl-bar i.t-rain { background: var(--c-rain); box-shadow: none; }
+.tl-bar i.t-pow { background: var(--c-pow); box-shadow: none; }
+.tl-col.past .tl-bar i.t-snow { background: color-mix(in oklab, var(--c-snow) 45%, var(--surface-3)); }
+.tl-col.past .tl-bar i.t-pow { background: color-mix(in oklab, var(--c-pow) 45%, var(--surface-3)); }
+.tl-col.past .tl-tot.c-pow { color: color-mix(in oklab, var(--c-pow) 70%, var(--muted)); }
+
+/* cards: Shreather's thin borders on near-black, no relief photo */
+.card, .rcard, .tour, .mini-card { background: var(--surface-2); border: 1px solid var(--line); box-shadow: none; }
+.rcard { background-image: none !important; }
+.rcard::before, .rcard::after { display: none !important; }
+.rcard.pow { border-color: color-mix(in oklab, var(--c-pow) 55%, transparent); box-shadow: 0 0 0 1px color-mix(in oklab, var(--c-pow) 25%, transparent); }
+
+/* the wordmark */
+.brand { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; }
+
+/* lists: search, filter chips, a heading per state */
+.list-tools { position: sticky; top: var(--topbar-h, 60px); z-index: 5; margin: 0 calc(-1 * var(--sp-4)) var(--sp-3); padding: var(--sp-2) var(--sp-4); background: color-mix(in oklab, var(--bg) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.search { width: 100%; box-sizing: border-box; height: 40px; padding: 0 12px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: inherit; font-size: 16px; }
+.search:focus { outline: none; border-color: var(--accent); }
+.chips { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 2px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; height: 32px; padding: 0 12px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); font: inherit; font-size: var(--fs-sm); font-weight: 600; cursor: pointer; }
+.chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.rlist .group { display: flex; align-items: baseline; gap: 8px; margin: var(--sp-3) 0 0; font-family: var(--font-display); font-size: var(--fs-md); font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.rlist .group:first-child { margin-top: 0; }
+.rlist .group span { font-family: var(--mono); font-weight: 500; color: var(--faint); }
+.rlist .empty { color: var(--muted); text-align: center; padding: 40px 0; }
+
+/* state badge in place of a resort logo */
+.rbadge { display: grid; place-items: center; font-family: var(--mono); font-weight: 700; color: var(--muted); background: var(--surface-3); border: 1px solid var(--line); }
+
+/* pass and difficulty tags */
+.pass, .diff { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; }
+.pass { background: var(--surface-3); color: var(--muted); }
+.pass.p-ikon { color: #e8eaed; background: #2a3a55; }
+.pass.p-epic { color: #e8eaed; background: #3a2d55; }
+.pass.p-indy { color: #e8eaed; background: #2a4a3a; }
+:root[data-theme="glare"] .pass.p-ikon { background: #d6e2f3; color: #1a2c4a; }
+:root[data-theme="glare"] .pass.p-epic { background: #e2dbf2; color: #2c1f4a; }
+:root[data-theme="glare"] .pass.p-indy { background: #d6ecdf; color: #173a26; }
+.diff { color: var(--d); background: color-mix(in oklab, var(--d) 16%, transparent); }
+
+/* forecast page: the spot's facts under the tabs, and the star */
+.facts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; max-width: 760px; margin: 10px auto 0; padding: 0 var(--sp-4); color: var(--muted); font-size: var(--fs-sm); }
+.facts b { font-family: var(--mono); color: var(--text); }
+.facts .pill { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
+.facts .pill svg { width: 14px; height: 14px; }
+.icon-btn.star { color: var(--faint); }
+.icon-btn.star svg { fill: none; }
+.icon-btn.star.on { color: #e0b84a; }
+.icon-btn.star.on svg { fill: currentColor; }
+
+/* map: tour list region headings, resort popup link, the avalanche sheet's forecast source tile */
+.tour-list .tour-region { list-style: none; margin: 12px 4px 4px; font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); }
+.tour-list .tour-region:first-child { margin-top: 0; }
+.tour-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.maplibregl-popup-content { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); border-radius: var(--r-md); font-family: inherit; }
+.maplibregl-popup-tip { display: none; }
+.pop-go { display: inline-flex; align-items: center; gap: 2px; margin-top: 8px; font-weight: 700; text-decoration: none; }
+.pop-go svg { width: 14px; height: 14px; }
+.avy-stat.src { text-decoration: none; color: inherit; grid-column: 1 / -1; }
+.avy-stat.src b { font-family: var(--font-display); font-size: var(--fs-lg); }
+.tc-pill { text-decoration: none; }
+#tc-status { display: flex; flex-wrap: wrap; gap: 0 6px; }
