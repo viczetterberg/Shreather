@@ -30,6 +30,11 @@
     <button id="focus-btn" class="map-btn focus-btn" aria-pressed="false" title="Focus: fade the shading so the pins stand out"><i data-icon="focus"></i><span>Focus</span></button>
   </header>
 
+  <!-- while recording: how the map follows you -->
+  <div id="follow-ctl" class="follow-ctl" role="group" aria-label="Map view while recording" hidden>
+    <button data-follow="pov" aria-pressed="false">POV</button><button data-follow="top" aria-pressed="false">Bird's-eye</button><button data-follow="free" aria-pressed="false">Free</button>
+  </div>
+
   <!-- the map's colour keys, on the map itself -->
   <div id="map-key" class="map-key" aria-label="Map key">
     <div id="legend" class="key-row"></div>
@@ -77,6 +82,7 @@
       <div id="tc" hidden>
         <div class="tc-head"><h3 id="tc-name"></h3><span id="tc-chip"></span></div>
         <div id="tc-status"></div>
+        <div id="route-note" class="route-note" hidden></div>
         <div id="route-stats" class="tc-stats"></div>
         <div class="tc-actions">
           <button class="tc-act go" data-act="start" aria-pressed="false"><i data-icon="play"></i><span>Start tour</span></button>
@@ -147,6 +153,7 @@
   <script src="forecast-data.js"></script>
   <script src="avalanche.js"></script>
   <script src="spots.js"></script>
+  <script src="mvt.js"></script>
   <script src="app.js"></script>
   <script src="risk.js"></script>
 </body>

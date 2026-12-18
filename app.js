@@ -227,6 +227,22 @@ function addTourImages() {
     g.strokeStyle = '#06121c'; g.lineWidth = 5.5; path(); g.stroke();
     g.strokeStyle = '#ffffff'; g.lineWidth = 2.4; path(); g.stroke();
   }), { pixelRatio: px });
+  // the picked tour's pin: bigger, yellow, so it reads as "this one"
+  if (!map.hasImage('tour-pin-on')) map.addImage('tour-pin-on', mk(44, 54, g => {
+    g.beginPath(); g.arc(22, 20, 18.5, Math.PI * 0.8, Math.PI * 2.2); g.lineTo(22, 52); g.closePath();
+    g.fillStyle = '#06121c'; g.fill();
+    g.beginPath(); g.arc(22, 20, 15.5, 0, Math.PI * 2); g.fillStyle = '#ffcf4a'; g.fill();
+    g.beginPath(); g.moveTo(11.5, 28); g.lineTo(19.5, 13.5); g.lineTo(23.5, 20); g.lineTo(26.5, 16); g.lineTo(33, 28); g.closePath();
+    g.fillStyle = '#06121c'; g.fill();
+  }), { pixelRatio: px });
+  // you, while recording: a dot, and an arrow once you're moving (it turns with your heading)
+  const meBody = g => { g.beginPath(); g.arc(24, 24, 10, 0, Math.PI * 2); g.fillStyle = '#ffffff'; g.fill(); g.beginPath(); g.arc(24, 24, 7.5, 0, Math.PI * 2); g.fillStyle = '#ff5ad1'; g.fill(); };
+  if (!map.hasImage('me-dot')) map.addImage('me-dot', mk(48, 48, meBody), { pixelRatio: px });
+  if (!map.hasImage('me-arrow')) map.addImage('me-arrow', mk(48, 48, g => {
+    g.beginPath(); g.moveTo(24, 1.5); g.lineTo(33, 15); g.lineTo(15, 15); g.closePath(); g.fillStyle = '#ffffff'; g.fill();
+    g.beginPath(); g.moveTo(24, 5.5); g.lineTo(30, 14.5); g.lineTo(18, 14.5); g.closePath(); g.fillStyle = '#ff5ad1'; g.fill();
+    meBody(g);
+  }), { pixelRatio: px });
   if (!map.hasImage('tour-pin')) map.addImage('tour-pin', mk(34, 42, g => {
     g.beginPath(); g.arc(17, 16, 14, Math.PI * 0.82, Math.PI * 2.18); g.lineTo(17, 40); g.closePath();
     g.fillStyle = '#06121c'; g.fill();
@@ -245,8 +261,9 @@ function styleTours(selectedId) {
   map.setPaintProperty('tours-casing', 'line-opacity', v(0.95, 0, 0.45));
   map.setPaintProperty('tours-line', 'line-opacity', v(1, 0, 0.5));
   map.setPaintProperty('tours-arrows', 'icon-opacity', v(1, 0, 0.4));
-  map.setPaintProperty('tours-pin', 'icon-opacity', v(1, 1, 0.55));
-  map.setPaintProperty('tours-pin', 'text-opacity', v(1, 1, 0.6));
+  map.setPaintProperty('tours-pin', 'icon-opacity', v(1, 0, 0.45));
+  map.setPaintProperty('tours-pin', 'text-opacity', v(1, 0, 0.5));
+  map.setFilter('tour-picked', ['==', ['get', 'id'], selectedId || '']);
   // Several tours share a summit (Tuckerman and Sherburne; the Mansfield trails): the picked one wins the spot
   map.setLayoutProperty('tours-pin', 'symbol-sort-key', selectedId ? ['case', ['==', ['get', 'id'], selectedId], 0, 1] : 1);
 }
@@ -307,12 +324,19 @@ map.once('style.load', async () => {
   map.addSource('tours', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
   map.addSource('tour-ends', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
   const W = (a, b) => ['interpolate', ['linear'], ['zoom'], 10, a, 15, b];
+  // The picked tour's likely route: OpenStreetMap trails near its pin that carry its name (traceRoute)
+  map.addSource('likely', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+  map.addLayer({ id: 'likely-glow', type: 'line', source: 'likely', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#ffcf4a', 'line-width': W(12, 24), 'line-blur': W(5, 9), 'line-opacity': 0.45 } });
+  map.addLayer({ id: 'likely-casing', type: 'line', source: 'likely', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#06121c', 'line-width': W(5, 9) } });
+  map.addLayer({ id: 'likely-line', type: 'line', source: 'likely', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#ffcf4a', 'line-width': W(2.8, 5) } });
   map.addLayer({ id: 'tours-glow', type: 'line', source: 'tours', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': TOUR_COLOR, 'line-width': W(10, 22), 'line-blur': W(4, 8), 'line-opacity': 0.32 } });
   map.addLayer({ id: 'tours-casing', type: 'line', source: 'tours', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#06121c', 'line-width': W(5, 9), 'line-opacity': 0.95 } });
   map.addLayer({ id: 'tours-line', type: 'line', source: 'tours', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': TOUR_COLOR, 'line-width': W(2.6, 5), 'line-dasharray': [2.2, 1.1], 'line-opacity': 1 } });
   map.addLayer({ id: 'tours-arrows', type: 'symbol', source: 'tours', minzoom: 12, layout: { 'symbol-placement': 'line', 'symbol-spacing': ['interpolate', ['linear'], ['zoom'], 12, 60, 16, 110], 'icon-image': 'tour-chev', 'icon-size': W(0.7, 1), 'icon-rotation-alignment': 'map', 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
   map.addLayer({ id: 'tours-hit', type: 'line', source: 'tours', paint: { 'line-color': '#000', 'line-width': 22, 'line-opacity': 0 } });
-  map.addLayer({ id: 'tours-pin', type: 'symbol', source: 'tour-ends', layout: { 'icon-image': 'tour-pin', 'icon-anchor': 'bottom', 'icon-size': W(0.75, 1), 'icon-allow-overlap': true, 'text-field': ['get', 'name'], 'text-font': ['Open Sans Semibold'], 'text-size': W(12, 15), 'text-anchor': 'top', 'text-offset': [0, 0.3], 'text-max-width': 8, 'text-optional': true }, paint: { 'text-color': '#ffffff', 'text-halo-color': '#06121c', 'text-halo-width': 2.2, 'text-halo-blur': 0.3 } });
+  map.addLayer({ id: 'tours-pin', type: 'symbol', source: 'tour-ends', layout: { 'icon-image': 'tour-pin', 'icon-anchor': 'bottom', 'icon-size': W(0.75, 1), 'icon-allow-overlap': true, 'text-field': ['get', 'name'], 'text-font': ['Open Sans Semibold'], 'text-size': W(12, 15), 'text-anchor': 'top', 'text-offset': [0, 0.3], 'text-max-width': 8, 'text-optional': true, 'text-variable-anchor': ['top', 'bottom', 'left', 'right'], 'text-radial-offset': 0.4 }, paint: { 'text-color': '#ffffff', 'text-halo-color': '#06121c', 'text-halo-width': 2.2, 'text-halo-blur': 0.3 } });
+  // the picked tour, drawn above the rest: big yellow pin and a name that never hides
+  map.addLayer({ id: 'tour-picked', type: 'symbol', source: 'tour-ends', filter: ['==', ['get', 'id'], ''], layout: { 'icon-image': 'tour-pin-on', 'icon-anchor': 'bottom', 'icon-size': W(0.9, 1.1), 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'text-field': ['get', 'name'], 'text-font': ['Open Sans Semibold'], 'text-size': W(14, 17), 'text-anchor': 'top', 'text-offset': [0, 0.35], 'text-max-width': 10, 'text-allow-overlap': true, 'text-ignore-placement': true }, paint: { 'text-color': '#ffcf4a', 'text-halo-color': '#06121c', 'text-halo-width': 2.6 } });
 
   map.addSource('tour-marks', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
   map.addLayer({ id: 'tour-marks-dot', type: 'circle', source: 'tour-marks', paint: { 'circle-radius': ['match', ['get', 'kind'], 'death', 4, 5], 'circle-color': ['match', ['get', 'kind'], 'death', '#2b0a12', 'place', '#ffcf4a', '#ffffff'], 'circle-stroke-color': ['match', ['get', 'kind'], 'death', '#ff6b8a', 'place', '#0b0f14', '#7c3aed'], 'circle-stroke-width': 2 } });
@@ -325,7 +349,10 @@ map.once('style.load', async () => {
   map.addSource('track', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
   map.addLayer({ id: 'track-casing', type: 'line', source: 'track', filter: ['==', '$type', 'LineString'], layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#1a0420', 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 6, 15, 10] } });
   map.addLayer({ id: 'track-line', type: 'line', source: 'track', filter: ['==', '$type', 'LineString'], layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#ff5ad1', 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 3, 15, 5] } });
-  map.addLayer({ id: 'track-me', type: 'circle', source: 'track', filter: ['==', '$type', 'Point'], paint: { 'circle-radius': 7, 'circle-color': '#ff5ad1', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2.5 } });
+  // you, live while recording: a soft circle for the GPS accuracy, and the dot or heading arrow
+  map.addSource('me', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+  map.addLayer({ id: 'me-acc', type: 'circle', source: 'me', paint: { 'circle-radius': 0, 'circle-color': '#ff5ad1', 'circle-opacity': 0.12, 'circle-stroke-color': '#ff5ad1', 'circle-stroke-opacity': 0.35, 'circle-stroke-width': 1, 'circle-pitch-alignment': 'map' } });
+  map.addLayer({ id: 'me', type: 'symbol', source: 'me', layout: { 'icon-image': ['case', ['has', 'heading'], 'me-arrow', 'me-dot'], 'icon-rotate': ['coalesce', ['get', 'heading'], 0], 'icon-rotation-alignment': 'map', 'icon-pitch-alignment': 'map', 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-size': 1.3 } });
 
   bindUI();
   applyLayerToggles();
@@ -338,13 +365,13 @@ map.once('style.load', async () => {
   if (location.hash === '#avalanche') globalThis.openAvalanche?.();
 });
 
-for (const l of ['resorts-dot', 'tours-pin']) {
+for (const l of ['resorts-dot', 'tours-pin', 'tour-picked']) {
   map.on('mouseenter', l, () => { map.getCanvas().style.cursor = 'pointer'; });
   map.on('mouseleave', l, () => { map.getCanvas().style.cursor = ''; });
 }
 
 map.on('click', e => {
-  const tourHit = map.getLayer('tours-hit') && map.queryRenderedFeatures([[e.point.x - 8, e.point.y - 8], [e.point.x + 8, e.point.y + 8]], { layers: ['tours-pin', 'tours-hit'] })[0];
+  const tourHit = map.getLayer('tours-hit') && map.queryRenderedFeatures([[e.point.x - 8, e.point.y - 8], [e.point.x + 8, e.point.y + 8]], { layers: ['tour-picked', 'tours-pin', 'tours-hit'] })[0];
   if (tourHit) { selectTour(tourHit.properties.id); return; }
   const resort = map.getLayer('resorts-dot') && map.queryRenderedFeatures([[e.point.x - 8, e.point.y - 8], [e.point.x + 8, e.point.y + 8]], { layers: ['resorts-dot'] })[0];
   if (resort) {
@@ -831,6 +858,7 @@ async function loadTours() {
   styleTours(state.tourId);
   renderTours();
   renderCard();
+  if (tourById(state.tourId)) { pulseAt(tourById(state.tourId)); traceRoute(tourById(state.tourId)); }
   resumeRecording();
   // backcountry.html?spot=<id>, from a forecast page's 3D map link
   const want = new URLSearchParams(location.search).get('spot');
@@ -885,12 +913,77 @@ function selectTour(id) {
   globalThis.riskFollow?.();
   const wide = matchMedia('(min-width: 900px)').matches;
   map.flyTo({ center: [p.point.lon, p.point.lat], zoom: Math.max(map.getZoom(), 13.6), pitch: map.getPitch(), padding: wide ? { top: 0, bottom: 0, left: 0, right: 0 } : { top: 0, bottom: 160, left: 0, right: 0 }, duration: 900 });
+  pulseAt(p);
+  traceRoute(p);
+}
+/* The picked tour stands out: a pulsing ring at its pin, and its likely route traced in yellow.
+   Shreather's tours are points, so the route is a best guess: OpenStreetMap trails within 4 km of the
+   pin whose name holds the tour's distinctive words (Tuckerman Ravine → "Tuckerman Ravine Trail";
+   "Berthoud Pass - Current Creek" → anything named Current Creek). No match draws nothing, rather than
+   a wrong line, and the card says which it was. */
+let pulse = null;
+function pulseAt(p) {
+  pulse?.remove();
+  pulse = p ? new maplibregl.Marker({ element: Object.assign(document.createElement('div'), { className: 'pick-pulse' }) }).setLngLat([p.point.lon, p.point.lat]).addTo(map) : null;
+}
+const ROUTE_STOP = new Set('the and via from with trail trails ski tour tours route area mount mountain mtn peak summit north south east west upper lower left right main glade glades gully gulley chute chutes bowl bowls slide slides face side road path loop'.split(' '));
+const words = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !ROUTE_STOP.has(w));
+let routeFor = null;
+function traceRoute(p) {
+  routeFor = p?.id ?? null;
+  map.getSource('likely')?.setData({ type: 'FeatureCollection', features: [] });
+  showRouteNote(null);
+  if (p) findRoute(p);
+}
+// The full-detail (zoom 14) trail tiles in a 3×3 block around the pin, about 7 km across, read with
+// mvt.js: the map itself only holds what's on screen, often at a coarser zoom with fewer trails.
+let osmTiles = null;
+async function trailsNear(p) {
+  osmTiles ||= fetch('https://tiles.openfreemap.org/planet').then(r => r.json()).then(j => j.tiles[0]);
+  const tpl = await osmTiles, z = 14, [cx, cy] = tileXY(p.point.lon, p.point.lat, z), jobs = [];
+  for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+    const x = cx + dx, y = cy + dy;
+    jobs.push(fetch(tpl.replace('{z}', z).replace('{x}', x).replace('{y}', y)).then(async r => {
+      if (!r.ok) return [];
+      let b = new Uint8Array(await r.arrayBuffer());
+      if (b[0] === 0x1f && b[1] === 0x8b) b = new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+      return readLines(b, 'transportation_name', z, x, y);
+    }).catch(() => []));
+  }
+  return (await Promise.all(jobs)).flat().filter(f => f.props.name && (f.props.class === 'path' || f.props.class === 'track'));
+}
+async function findRoute(p) {
+  if (routeFor !== p.id) return;
+  // the specific part ("… - Current Creek"), then the whole name, then the approach ("Quandary Peak - …")
+  const parts = p.name.split(/\s+[-–—]\s+/);
+  const sets = [words(parts.at(-1)), words(p.name), parts.length > 1 ? words(parts[0]) : []]
+    .filter((w, i, a) => w.length && a.findIndex(o => o.join() === w.join()) === i);
+  let all = [];
+  try { all = await trailsNear(p); } catch { }
+  if (routeFor !== p.id) return;
+  const near = c => haversine(c, [p.point.lon, p.point.lat]) < 3600;
+  let hit = [];
+  for (const need of sets) {
+    hit = all.filter(f => { const have = new Set(words(f.props.name)); return need.every(w => have.has(w)) && f.coords.some(l => l.some(near)); });
+    if (hit.length) break;
+  }
+  map.getSource('likely')?.setData({ type: 'FeatureCollection', features: hit.map(f => ({ type: 'Feature', geometry: { type: 'MultiLineString', coordinates: f.coords }, properties: {} })) });
+  showRouteNote([...new Set(hit.map(f => f.props.name))]);
+}
+const geomCoords = g => g.type === 'LineString' ? g.coordinates : g.type === 'MultiLineString' ? g.coordinates.flat() : [];
+function showRouteNote(names) {
+  const el = document.getElementById('route-note');
+  if (!el) return;
+  el.hidden = names == null;
+  if (names == null) return;
+  el.innerHTML = names.length ? `<i></i><span>Likely route: ${esc(names.slice(0, 3).join(', '))} <small>(OpenStreetMap)</small></span>` : '<span>No mapped trail carries this tour\'s name: follow the pin.</span>';
 }
 // The × on the picked-tour card: back to every pin at full strength
 function clearTour() {
   if (rec) return;
   state.tourId = null;
   markTour(null);
+  pulseAt(null); traceRoute(null);
   shownTrip = null; baseTrack();
   pane = null;
   renderCard();
@@ -1068,13 +1161,59 @@ function watchRecording() {
   recTick = setInterval(() => { if (rec) { renderRec(); const s = document.querySelector('.tc-act.live span'); if (s && rec.tourId === state.tourId) s.textContent = fmtClock(Date.now() - rec.start); } }, 1000);
   keepAwake();
   showTrack(rec.pts, true);
+  paintFollow();
 }
+
+/* ---------- you, while recording, and how the map follows you ----------
+   Every GPS fix moves the arrow (it turns with your direction of travel once you're moving).
+   POV: behind you, tilted low and turned the way you're heading. Bird's-eye: straight down, north up.
+   Free: the map stays put. Dragging the map switches to Free; tap POV or Bird's-eye to follow again. */
+let me = null, followMode = store.get('follow', 'pov');
+function showMe(pos) {
+  const { longitude: lng, latitude: lat, accuracy, heading, speed } = pos.coords;
+  let h = heading != null && !isNaN(heading) && (speed ?? 1) > 0.4 ? heading : null;
+  if (h == null && me && haversine([me.lng, me.lat], [lng, lat]) > 6) h = bearingDeg([me.lng, me.lat], [lng, lat]);
+  if (h == null && me) h = me.heading;
+  me = { lng, lat, accuracy, heading: h };
+  map.getSource('me')?.setData({ type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [lng, lat] }, properties: h == null ? {} : { heading: h } }] });
+  // GPS accuracy in metres as a circle that keeps its ground size at every zoom
+  const r0 = accuracy / (156543.03 * Math.cos(lat * Math.PI / 180));
+  map.setPaintProperty('me-acc', 'circle-radius', ['interpolate', ['exponential', 2], ['zoom'], 0, r0, 22, r0 * 2 ** 22]);
+  followMe();
+}
+function hideMe() {
+  me = null;
+  map.getSource('me')?.setData({ type: 'FeatureCollection', features: [] });
+  document.getElementById('follow-ctl').hidden = true;
+}
+const bearingDeg = (a, b) => {
+  const r = Math.PI / 180, y = Math.sin((b[0] - a[0]) * r) * Math.cos(b[1] * r), x = Math.cos(a[1] * r) * Math.sin(b[1] * r) - Math.sin(a[1] * r) * Math.cos(b[1] * r) * Math.cos((b[0] - a[0]) * r);
+  return (Math.atan2(y, x) / r + 360) % 360;
+};
+let following = false;
+function followMe() {
+  if (!me || followMode === 'free') return;
+  const wide = matchMedia('(min-width: 900px)').matches, padding = wide ? { top: 0, bottom: 0, left: 0, right: 0 } : { top: 60, bottom: 200, left: 0, right: 0 };
+  following = true;
+  if (followMode === 'pov') map.easeTo({ center: [me.lng, me.lat], bearing: me.heading ?? map.getBearing(), pitch: 72, zoom: 16.2, padding, duration: 900 });
+  else map.easeTo({ center: [me.lng, me.lat], bearing: 0, pitch: 0, zoom: 15.4, padding, duration: 900 });
+  map.once('moveend', () => { following = false; });
+}
+function setFollow(m) { followMode = m; store.set('follow', m); paintFollow(); followMe(); }
+function paintFollow() {
+  const el = document.getElementById('follow-ctl');
+  el.hidden = !rec;
+  el.querySelectorAll('[data-follow]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.follow === followMode)));
+}
+document.querySelectorAll('#follow-ctl [data-follow]').forEach(b => b.onclick = () => setFollow(b.dataset.follow));
+map.on('dragstart', e => { if (rec && e.originalEvent && followMode !== 'free') setFollow('free'); });
 async function keepAwake() { try { wakeLock = await navigator.wakeLock?.request('screen'); } catch { wakeLock = null; } }
 document.addEventListener('visibilitychange', () => { if (rec && document.visibilityState === 'visible') keepAwake(); });
 async function onFix(pos) {
   if (!rec) return;
   const { longitude: lng, latitude: lat, accuracy } = pos.coords;
   recErr = '';
+  showMe(pos);
   if (accuracy > 50) return;
   const last = rec.pts.at(-1), d = last ? haversine(last, [lng, lat]) : 0;
   if (last && d < 8) return;
@@ -1095,6 +1234,7 @@ async function onFix(pos) {
 }
 function stopRecording(save) {
   if (recWatch != null) navigator.geolocation.clearWatch(recWatch);
+  hideMe();
   recWatch = null; clearInterval(recTick); wakeLock?.release?.(); wakeLock = null;
   if (save && rec && rec.pts.length > 1) {
     const all = trips();

@@ -9,7 +9,7 @@ const TILES = 'shreather-tiles-v1';
 const TILE_MAX = 12000;          // entries kept; the oldest go first past this
 const SHELL = [
   './', 'index.html', 'home.css', 'home.js', 'resorts.html', 'tours.html', 'resorts.css', 'list.js', 'spots.js',
-  'backcountry.html', 'backcountry.css', 'app.css', 'app.js', 'dem.js', 'tile-worker.js', 'risk.js', 'avalanche.js',
+  'backcountry.html', 'backcountry.css', 'app.css', 'app.js', 'mvt.js', 'dem.js', 'tile-worker.js', 'risk.js', 'avalanche.js',
   'forecast.html', 'forecast.css', 'forecast.js', 'forecast-data.js', 'snow.js', 'snowbars.js', 'theme.js', 'shreather.css',
   'data/spots.json', 'data/alta_calibration.json', 'data/snowbird_calibration.json', 'data/brighton_calibration.json', 'data/solitude_calibration.json',
   'manifest.json', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',

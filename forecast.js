@@ -393,8 +393,10 @@ function renderHeader() {
   const star = $('star'), paintStar = () => { const on = favs().includes(R.id); star.classList.toggle('on', on); star.setAttribute('aria-pressed', on); star.setAttribute('aria-label', on ? 'Unstar' : 'Star'); };
   star.innerHTML = ICON.star; star.onclick = () => { toggleFav(R.id); paintStar(); }; paintStar();
   $('facts').innerHTML = [`<span>${esc(R.region)}${R.region.includes(R.state) ? '' : `, ${R.state}`}</span>`, `<span><b>${ft(R.vertical)}</b> ft vert</span>`,
-    bc ? `<span><b>${R.maxPitch}°</b> max</span>` : '', bc ? diffChip(R) : passChips(R),
-    `<a class="pill" href="backcountry.html?spot=${encodeURIComponent(R.id)}">${ICON.map}3D map</a>`].filter(Boolean).join('');
+    bc ? `<span><b>${R.maxPitch}°</b> max</span>` : '', bc ? diffChip(R) : passChips(R)].filter(Boolean).join('');
+  // straight to this spot on the 3D map, picked and highlighted
+  $('go-map').href = `backcountry.html?spot=${encodeURIComponent(R.id)}`;
+  $('go-map').innerHTML = `${ICON.map}<span>${bc ? 'Show this tour on the map' : 'Show on the 3D map'}</span>${ICON.chev}`;
   $('social').innerHTML = R.instagram ? `<a class="ig" href="${esc(R.instagram)}" target="_blank" rel="noopener" aria-label="UDOT Cottonwoods on Instagram" title="@udotcottonwoods">${ICON.instagram}</a>` : '';
   const today = localKey(new Date(), R.tz).slice(0, 10);
   if (bc) $('opening').innerHTML = '';
