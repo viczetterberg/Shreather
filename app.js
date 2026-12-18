@@ -131,6 +131,8 @@ const state = {
 // the worker's /photo/ route, which keeps each drawn tile (worker/index.js).
 const BASEMAP = `${USGS}/USGSTopo/MapServer/tile/{z}/{y}/{x}`;
 const IMAGERY = `${USGS}/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}`;
+const SNOW_NOAA = 'https://mapservices.weather.noaa.gov/raster/rest/services/snow/NOHRSC_Snow_Analysis/MapServer';
+const SNOW_DEPTH = `${SNOW_NOAA}/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=256,256&format=png32&transparent=true&layers=show:0&f=image`;
 // (Wasatch's sharper aerial photo came through its own worker; Shreather is static, so USGS imagery
 // to zoom 16, stretched beyond)
 const BASE_LAYERS = { topo: ['base'], photo: ['imagery'] };
@@ -299,6 +301,18 @@ map.once('style.load', async () => {
   map.addLayer({ id: 'zones-fill', type: 'fill', source: 'zones', paint: { 'fill-color': ['coalesce', ['get', 'color'], '#888'], 'fill-opacity': 0.1 } });
   map.addLayer({ id: 'zones-line', type: 'line', source: 'zones', paint: { 'line-color': ['coalesce', ['get', 'color'], '#5fb3ff'], 'line-width': 2, 'line-dasharray': [3, 2], 'line-opacity': 0.8 } });
   map.addLayer({ id: 'zones-label', type: 'symbol', source: 'zones', maxzoom: 11, layout: { 'text-field': ['get', 'name'], 'text-font': ['Open Sans Semibold'], 'text-size': 12 }, paint: { 'text-color': '#e8eaed', 'text-halo-color': '#0f1117', 'text-halo-width': 1.5 } });
+
+  // Snow depth: NOAA's SNODAS analysis (the National Operational Hydrologic Remote Sensing Center's daily
+  // model of snow on the ground at 1 km, the data behind OpenSnow's snow depth map), drawn by NOAA's map
+  // service. The date in the URL fetches it fresh each day; it's never kept in the offline cache.
+  const today = new Date().toISOString().slice(0, 10);
+  map.addSource('snowdepth', { type: 'raster', tileSize: 256, maxzoom: 11, attribution: 'Snow depth: <a href="https://www.nohrsc.noaa.gov/" target="_blank">NOAA NOHRSC SNODAS</a>',
+    tiles: [`${SNOW_DEPTH}&_=${today}`] });
+  map.addLayer({ id: 'snowdepth', type: 'raster', source: 'snowdepth', layout: { visibility: 'none' }, paint: { 'raster-opacity': 0.62, 'raster-fade-duration': 150 } });
+  // Contour lines: USGS's (The National Map), for reading the terrain on the photo map
+  map.addSource('contours', { type: 'raster', tileSize: 256, minzoom: 11, maxzoom: 16, attribution: 'Contours: USGS The National Map',
+    tiles: ['https://carto.nationalmap.gov/arcgis/rest/services/contours/MapServer/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=512,512&format=png32&transparent=true&f=image'] });
+  map.addLayer({ id: 'contours', type: 'raster', source: 'contours', minzoom: 11, layout: { visibility: 'none' }, paint: { 'raster-opacity': 0.9, 'raster-fade-duration': 150 } });
 
   // Trails: OpenStreetMap footpaths and tracks (OpenFreeMap vector tiles, no key), dashed white for
   // paths and sand for tracks and old roads, named along the line from zoom 13
@@ -476,7 +490,7 @@ function bindUI() {
    Layers. Back steps up a page; on phones it rises from the bottom and drags down to close. */
 const PAGE_TITLE = { root: 'Menu', tours: 'Tours', plan: 'Tour', base: 'Base map', shade: 'Shading', rose: 'Avalanche rose', layers: 'Layers' };
 const MODE_NAME = { none: 'Off', slope: 'Slope', aspect: 'Aspect', match: 'Rose' };
-const LAYER_NAME = { trails: 'Trails', pistes: 'Ski runs', zones: 'Avalanche zones', resorts: 'Resorts' };
+const LAYER_NAME = { snowdepth: 'Snow depth', contours: 'Contour lines', trails: 'Trails', pistes: 'Ski runs', zones: 'Avalanche zones', resorts: 'Resorts' };
 let menuStack = ['root'];
 function showPage() {
   const cur = menuStack.at(-1);
@@ -588,8 +602,28 @@ function applyLayerToggles() {
   vis(['resorts-dot', 'resorts-label'], on('resorts'));
   vis(['trails-casing', 'trails-line', 'trails-label'], on('trails'));
   vis(['pistes'], on('pistes'));
+  vis(['snowdepth'], on('snowdepth'));
+  vis(['contours'], on('contours'));
+  renderSnowKey(on('snowdepth'));
   const tb = document.getElementById('trails-btn');
   if (tb) { tb.setAttribute('aria-pressed', String(on('trails'))); tb.classList.toggle('on', on('trails')); }
+}
+
+// Snow depth's colours, from NOAA's own legend for the layer (so they always match), under the slope key
+let snowLegend = null;
+async function renderSnowKey(show) {
+  const el = document.getElementById('snow-key');
+  if (!el) return;
+  el.hidden = !show;
+  if (!show || el.childElementCount) return;
+  try {
+    snowLegend ||= fetch(`${SNOW_NOAA}/legend?f=json`).then(r => r.json());
+    const items = (await snowLegend).layers.find(l => l.layerId === 3).legend;
+    // NOAA's classes are inches: label every other one, by its top end (in feet from 3 ft up)
+    const top = l => +String(l.label).split('-').pop().trim();
+    const lab = v => v < 30 ? `${Math.round(v)}"` : `${Math.round(v / 12)}'`;
+    el.innerHTML = '<span class="key-name">Snow</span>' + items.map((l, i) => `<span><img src="data:${l.contentType};base64,${l.imageData}" alt="">${i % 2 ? lab(top(l)) : '&nbsp;'}</span>`).join('');
+  } catch { el.innerHTML = '<span>Snow depth (NOAA)</span>'; }
 }
 
 function refreshAnalysis() {

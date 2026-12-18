@@ -1,10 +1,10 @@
-// Offline shell, adapted from Wasatch BC Atlas (MIT licence). The app's own pages and scripts are served
-// from a cache at once (so it opens with one bar of signal) and refreshed from the network behind the
-// scenes, so a new version on GitHub Pages shows up the next time a page opens. Bump CACHE when the list
+// Offline shell, adapted from Wasatch BC Atlas (MIT licence). The app's own pages and scripts come from
+// the network when there is one (so a new version on GitHub Pages shows at once), with the saved copy
+// used offline, or when the network takes more than 3 s (one bar of signal). Bump CACHE when the list
 // of files changes. Live forecasts and avalanche data are never cached here (each page keeps its own
 // last copy). Map tiles, map fonts and elevation tiles go in a second cache, cache-first, so a tour's map
 // viewed (or saved with "Save this tour's map") at home still draws with no signal on the skin track.
-const CACHE = 'shreather-shell-v3';
+const CACHE = 'shreather-shell-v4';
 const TILES = 'shreather-tiles-v1';
 const TILE_MAX = 12000;          // entries kept; the oldest go first past this
 const SHELL = [
@@ -16,7 +16,8 @@ const SHELL = [
   'lib/maplibre-gl-5.24.0.js', 'lib/maplibre-gl-5.24.0.css',
 ];
 const isTile = u => u.hostname === 'basemap.nationalmap.gov' || u.hostname === 'demotiles.maplibre.org'
-  || u.hostname === 'tiles.openfreemap.org' || u.hostname === 'tiles.opensnowmap.org'
+  || (u.hostname === 'tiles.openfreemap.org' && u.pathname !== '/planet')   // (its index names the current tiles)
+  || u.hostname === 'tiles.opensnowmap.org' || u.hostname === 'carto.nationalmap.gov'
   || (u.hostname === 's3.amazonaws.com' && u.pathname.startsWith('/elevation-tiles-prod/'));
 const isFont = u => u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com';
 
@@ -47,12 +48,16 @@ self.addEventListener('fetch', e => {
   const nav = e.request.mode === 'navigate';
   e.respondWith((async () => {
     const c = await caches.open(CACHE);
-    const hit = await c.match(e.request, { ignoreSearch: nav });
     const fresh = fetch(e.request, { cache: 'no-cache' }).then(async r => {
       if (r.ok) await c.put(nav ? new Request(u.origin + u.pathname) : e.request, r.clone()).catch(() => {});
       return r;
     });
-    if (hit) { e.waitUntil(fresh.catch(() => {})); return hit; }
+    e.waitUntil(fresh.catch(() => {}));   // the saved copy still gets refreshed if the cache answers first
+    const slow = new Promise(res => setTimeout(res, 3000, null));
+    const r = await Promise.race([fresh.catch(() => null), slow]);
+    if (r && r.ok) return r;
+    const hit = await c.match(e.request, { ignoreSearch: nav });
+    if (hit) return hit;
     try { return await fresh; } catch { return Response.error(); }
   })());
 });

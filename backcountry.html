@@ -30,14 +30,14 @@
     <button id="focus-btn" class="map-btn focus-btn" aria-pressed="false" title="Focus: fade the shading so the pins stand out"><i data-icon="focus"></i><span>Focus</span></button>
   </header>
 
-  <!-- while recording: how the map follows you -->
-  <div id="follow-ctl" class="follow-ctl" role="group" aria-label="Map view while recording" hidden>
-    <button data-follow="pov" aria-pressed="false">POV</button><button data-follow="top" aria-pressed="false">Bird's-eye</button><button data-follow="free" aria-pressed="false">Free</button>
-  </div>
-
   <!-- the map's colour keys, on the map itself -->
   <div id="map-key" class="map-key" aria-label="Map key">
     <div id="legend" class="key-row"></div>
+    <div id="snow-key" class="key-row ramp snow-key" hidden></div>
+    <!-- while recording: how the map follows you -->
+    <div id="follow-ctl" class="follow-ctl" role="group" aria-label="Map view while recording" hidden>
+      <button data-follow="pov" aria-pressed="false">POV</button><button data-follow="top" aria-pressed="false">Bird's-eye</button><button data-follow="free" aria-pressed="false">Free</button>
+    </div>
   </div>
 
   <!-- bottom of the map: the menu button, and the picked tour -->
@@ -126,6 +126,8 @@
 
     <section id="pg-layers" class="tab" hidden>
       <div class="mlist" aria-label="Layers">
+        <button class="mrow opt" data-layer="snowdepth" aria-pressed="false"><span>Snow depth <small>NOAA SNODAS, daily</small></span><b class="sw"></b></button>
+        <button class="mrow opt" data-layer="contours" aria-pressed="false"><span>Contour lines <small>USGS</small></span><b class="sw"></b></button>
         <button class="mrow opt" data-layer="trails" aria-pressed="true"><span>Trails</span><b class="sw"></b></button>
         <button class="mrow opt" data-layer="pistes" aria-pressed="false"><span>Ski runs</span><b class="sw"></b></button>
         <button class="mrow opt" data-layer="zones" aria-pressed="true"><span>Avalanche zones</span><b class="sw"></b></button>
